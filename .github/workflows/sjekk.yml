@@ -1,0 +1,23 @@
+
+name: Sjekk at Halalkartet virker
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sjekk
+  cancel-in-progress: true
+
+jobs:
+  sjekk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sjekk nettsiden, kartet, skjemaene og appen
+        run: bash .github/scripts/sjekk-halalkartet.sh
