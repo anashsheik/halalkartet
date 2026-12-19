@@ -39,7 +39,8 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp index.html app.js analytics.js spots.json halal_kartet_logo.svg hjemskjerm_logo.png CNAME _site/
+          cp index.html app.js analytics.js spots.json halal_kartet_logo.svg hjemskjerm_logo.png CNAME \
+            kartstil.json innstillinger.json last-ned-appen.js delingsbilde.png _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
