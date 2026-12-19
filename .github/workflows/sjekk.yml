@@ -1,0 +1,122 @@
+name: Sjekk at Halalkartet virker
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sjekk
+  cancel-in-progress: true
+
+jobs:
+  sjekk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Sjekk nettsiden, kartet, skjemaene og appen
+        shell: bash --noprofile --norc {0}
+        run: |
+          #!/usr/bin/env bash
+          # Sjekker at Halalkartet virker: nettsiden, stedene, kartet, reservekartet, skjemaene og appen i App Store.
+          # Kjøres hver dag av .github/workflows/sjekk.yml. Feiler én sjekk, feiler jobben, og GitHub sender e-post.
+          # Adressene kan byttes ut for å prøve skriptet lokalt (se variablene under).
+          set -u
+          NETTSTED="${NETTSTED:-https://halalkartet.no}"
+          KART="${KART:-https://tiles.openfreemap.org/planet}"
+          RESERVE="${RESERVE:-https://tile.openstreetmap.org/10/542/297.png}"
+          APPSTORE="${APPSTORE:-https://itunes.apple.com/lookup?id=6836842627&country=no}"
+          SKJEMA="${SKJEMA:-}"   # tom: adressen leses fra app.js på nettsiden
+          UA="Halalkartet-sjekk/1.0 (+https://halalkartet.no)"
+          OPPSUMMERING="${GITHUB_STEP_SUMMARY:-/dev/null}"
+          MAPPE="$(mktemp -d)"
+          feil=0
+
+          ok()   { echo "OK    $1"; echo "| ✅ | $1 |" >> "$OPPSUMMERING"; }
+          galt() { echo "FEIL  $1"; echo "::error::$1"; echo "| ❌ | $1 |" >> "$OPPSUMMERING"; feil=$((feil + 1)); }
+          # hent URL FIL: skriver svaret til fila og HTTP-koden til stdout (000 betyr at serveren ikke svarte)
+          hent() { curl -sS -L -A "$UA" --max-time 30 --retry 2 --retry-delay 5 -o "$2" -w '%{http_code}' "$1" 2>/dev/null || true; }
+
+          echo "| | Sjekk |" >> "$OPPSUMMERING"
+          echo "|---|---|" >> "$OPPSUMMERING"
+
+          # 1. Nettsiden
+          kode=$(hent "$NETTSTED/" "$MAPPE/index.html")
+          if [ "$kode" = "200" ] && grep -q "Halalkartet" "$MAPPE/index.html"; then ok "Nettsiden svarer"
+          else galt "Nettsiden svarer ikke som den skal (HTTP $kode)"; fi
+
+          # 2. app.js, med versjonen index.html ber om
+          app=$(grep -o 'app\.js?v=[0-9a-f]*' "$MAPPE/index.html" 2>/dev/null | head -1)
+          kode=$(hent "$NETTSTED/${app:-app.js}" "$MAPPE/app.js")
+          if [ "$kode" = "200" ] && grep -q "HALAL_SPOTS" "$MAPPE/app.js"; then ok "app.js lastes (${app:-app.js})"
+          else galt "app.js lastes ikke (HTTP $kode)"; fi
+
+          # 3. Stedene
+          kode=$(hent "$NETTSTED/spots.json" "$MAPPE/spots.json")
+          svar=$(python3 - "$MAPPE/spots.json" <<'PY' 2>&1
+          import json, sys
+          d = json.load(open(sys.argv[1], encoding='utf-8'))
+          mangler = [s.get('id', '?') for s in d if not (s.get('id') and s.get('name') and isinstance(s.get('lat'), (int, float)) and isinstance(s.get('lng'), (int, float)))]
+          if len(d) < 50: sys.exit('bare %d steder' % len(d))
+          if mangler: sys.exit('%d steder mangler navn eller punkt: %s' % (len(mangler), ', '.join(mangler[:5])))
+          print(len(d))
+          PY
+          )
+          if [ "$kode" = "200" ] && [[ "$svar" =~ ^[0-9]+$ ]]; then ok "spots.json har $svar steder"
+          elif [ "$kode" != "200" ]; then galt "spots.json svarer ikke (HTTP $kode)"
+          else galt "spots.json er ikke i orden: $(echo "$svar" | tail -1)"; fi
+
+          # 4. Filene runde 18 la til. De sjekkes bare når nettsiden bruker dem.
+          if grep -q "kartstil.json" "$MAPPE/app.js" 2>/dev/null; then
+            kode=$(hent "$NETTSTED/kartstil.json" "$MAPPE/kartstil.json")
+            if [ "$kode" = "200" ] && python3 -c "import json,sys; d=json.load(open(sys.argv[1])); sys.exit(0 if d.get('version')==8 and len(d.get('layers',[]))>=50 else 1)" "$MAPPE/kartstil.json" 2>/dev/null
+            then ok "kartstil.json er publisert"; else galt "kartstil.json mangler eller er ødelagt (HTTP $kode). Kartet faller tilbake til reservekartet."; fi
+          fi
+          if grep -q "innstillinger.json" "$MAPPE/app.js" 2>/dev/null; then
+            kode=$(hent "$NETTSTED/innstillinger.json" "$MAPPE/innstillinger.json")
+            ramadan=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('ramadan',''))" "$MAPPE/innstillinger.json" 2>/dev/null)
+            if [ "$kode" = "200" ] && [[ "$ramadan" =~ ^(av|skjema|på)$ ]]; then ok "Bryteren for Ramadan står på «$ramadan»"
+            else galt "innstillinger.json mangler eller har ukjent verdi (HTTP $kode, ramadan: «$ramadan»)"; fi
+          fi
+          if grep -q "delingsbilde.png" "$MAPPE/index.html" 2>/dev/null; then
+            kode=$(hent "$NETTSTED/delingsbilde.png" "$MAPPE/delingsbilde.png")
+            if [ "$kode" = "200" ] && [ "$(head -c 4 "$MAPPE/delingsbilde.png" | od -An -tx1 | tr -d ' \n')" = "89504e47" ]; then ok "Delingsbildet er publisert"
+            else galt "Delingsbildet mangler (HTTP $kode)"; fi
+          fi
+
+          # 5. Kartserveren: oversikten og én kartflis over Oslo
+          kode=$(hent "$KART" "$MAPPE/kart.json")
+          flis=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['tiles'][0])" "$MAPPE/kart.json" 2>/dev/null)
+          if [ "$kode" = "200" ] && [ -n "$flis" ]; then
+            kode=$(hent "$(echo "$flis" | sed 's/{z}/10/; s/{x}/542/; s/{y}/297/')" "$MAPPE/flis.pbf")
+            if [ "$kode" = "200" ] && [ "$(wc -c < "$MAPPE/flis.pbf")" -gt 1000 ]; then ok "Kartserveren leverer kart over Oslo"
+            else galt "Kartserveren leverer ikke kartflis (HTTP $kode). Kartet bruker reservekartet."; fi
+          else galt "Kartserveren svarer ikke (HTTP $kode). Kartet bruker reservekartet."; fi
+
+          # 6. Reservekartet
+          kode=$(hent "$RESERVE" "$MAPPE/reserve.png")
+          if [ "$kode" = "200" ]; then ok "Reservekartet svarer"
+          else galt "Reservekartet svarer ikke (HTTP $kode). Går kartserveren også ned, blir kartet tomt."; fi
+
+          # 7. Skjemaene. Det sendes ingen innsending, for den ville telt mot månedskvoten. Vi ser bare at adressen svarer.
+          skjema="${SKJEMA:-$(grep -o "SKJEMA_ENDEPUNKT = '[^']*'" "$MAPPE/app.js" 2>/dev/null | sed "s/.*= '//; s/'$//")}"
+          if [ -z "$skjema" ]; then galt "Fant ikke adressen til skjemaene i app.js"
+          else
+            kode=$(hent "$skjema" "$MAPPE/skjema.html")
+            if [[ "$kode" =~ ^(2|3)[0-9][0-9]$ || "$kode" = "405" ]]; then ok "Skjematjenesten svarer"
+            else galt "Skjematjenesten svarer ikke som ventet (HTTP $kode). Tips oss, eierskjemaet og Ramadan-skjemaet kan være nede."; fi
+          fi
+
+          # 8. Appen ligger i App Store
+          kode=$(hent "$APPSTORE" "$MAPPE/appstore.json")
+          antall=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('resultCount',0))" "$MAPPE/appstore.json" 2>/dev/null)
+          if [ "$kode" = "200" ] && [ "${antall:-0}" -ge 1 ]; then ok "Appen ligger i App Store"
+          else galt "Fant ikke appen i App Store (HTTP $kode)"; fi
+
+          rm -rf "$MAPPE"
+          echo
+          if [ "$feil" -gt 0 ]; then echo "$feil sjekk(er) feilet"; exit 1; fi
+          echo "Alt virker"
