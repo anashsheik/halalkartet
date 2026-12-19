@@ -355,8 +355,38 @@ L.control.zoom({ position: 'topright' }).addTo(map);
 // MapLibre tegner dem og hentes først når pinnene står, så siden ikke venter på det.
 // Lastes ikke MapLibre eller stilen, brukes OpenStreetMaps egne fliser i stedet.
 // Stilen er Halalkartets egen: kartstil.json, bygget på OpenFreeMaps «Bright». Den ligger ved siden av index.html,
-// også i appen, og har fargene, de norske navnene og symbolene selv.
+// også i appen som reserve, og har fargene, de norske navnene og symbolene selv.
 const KART_STIL = 'kartstil.json';
+// Appen henter stilen fra halalkartet.no når den starter, så et nytt kartdesign når appen uten ny versjon i App Store.
+// Svarer ikke nettet innen tre sekunder, eller ser fila feil ut, brukes stilen fra forrige gang,
+// og har appen aldri hentet den, stilen som fulgte med appen. Nettsiden bruker alltid sin egen kartstil.json.
+const KART_STIL_URL = 'https://halalkartet.no/kartstil.json';
+const KART_STIL_NOKKEL = 'halalkartet-kartstil';
+const KART_STIL_VENT = 3000;
+const gyldigStil = function (s) { return !!s && s.version === 8 && !!s.sources && Array.isArray(s.layers) && s.layers.length >= 50; };
+let kartStilHentet = null;   // teksten i kartstil.json fra halalkartet.no, når den er hentet i denne økten
+// Hvert kart får sin egen kopi av stilen, så hovedkartet og kartet på stedssiden ikke deler den.
+function hentKartStil() {
+  if (!APP) return Promise.resolve(KART_STIL);
+  if (kartStilHentet) return Promise.resolve(JSON.parse(kartStilHentet));
+  const forrige = function () {
+    try { const s = JSON.parse(localStorage.getItem(KART_STIL_NOKKEL)); if (gyldigStil(s)) return s; } catch (e) {}
+    return KART_STIL;
+  };
+  const avbryt = typeof AbortController === 'function' ? new AbortController() : null;
+  const tid = setTimeout(function () { if (avbryt) avbryt.abort(); }, KART_STIL_VENT);
+  return fetch(KART_STIL_URL, { cache: 'no-cache', signal: avbryt ? avbryt.signal : undefined })
+    .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
+    .then(function (tekst) {
+      const s = JSON.parse(tekst);
+      if (!gyldigStil(s)) throw new Error('kartstil.json ser ikke riktig ut');
+      kartStilHentet = tekst;
+      try { localStorage.setItem(KART_STIL_NOKKEL, tekst); } catch (e) {}
+      return s;
+    })
+    .catch(forrige)
+    .finally(function () { clearTimeout(tid); });
+}
 // I appen ligger MapLibre i appen selv, i de samme versjonene, så kartet ikke venter på en ekstra nedlasting.
 const MAPLIBRE = APP ? [
   ['link', 'vendor/maplibre-gl.css'],
@@ -387,25 +417,25 @@ function lastMaplibre() {
   }, Promise.resolve()).then(function () { if (!window.maplibregl || !L.maplibreGL) throw new Error('MapLibre mangler'); });
   return maplibreLastes;
 }
-// Halalkartets egne kartsymboler. kartstil.json viser til dem med navn som begynner på «hk-».
+// Halalkartets egne kartsymboler, retning A fra Claude Design. kartstil.json viser til dem med navn som begynner på «hk-».
 // Symbolene tegnes fra SVG her, så kartet henter ingenting utenfor tiles.openfreemap.org.
 // MapLibre spør etter et symbol når det trengs (styleimagemissing) og må få det med en gang,
 // så symbolene tegnes ferdig på forhånd, samtidig som MapLibre lastes.
 const KARTIKONER = {
-  'hk-buss': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="#3F5D78" stroke="#FFFFFF" stroke-width="1.5"/><g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.8" y="4.8" width="8.4" height="9" rx="1.8"/><path d="M5.8 9.6h8.4M7.4 13.8v1.6M12.6 13.8v1.6"/></g></svg>',
-  'hk-by': '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.4" fill="#3A362F" stroke="#F7F3EA" stroke-width="1.5"/></svg>',
-  'hk-ferje': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="#3F5D78" stroke="#FFFFFF" stroke-width="1.5"/><g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11.6h10l-1.6 3H6.6z"/><path d="M7.4 11.6V8.4h5.2v3.2M10 8.4V6"/></g></svg>',
-  'hk-fly': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.8v10.4M10 9l-4.6 2.2M10 9l4.6 2.2M10 14.2l-2 1.2M10 14.2l2 1.2"/></g></svg>',
-  'hk-kjopesenter': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 8h7.6l-.7 6.6H6.9z"/><path d="M8.2 8V7a1.8 1.8 0 013.6 0v1"/></g></svg>',
-  'hk-kultur': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 8.2L10 5.6l4.4 2.6zM6.6 8.2v5M10 8.2v5M13.4 8.2v5M5.4 14h9.2"/></g></svg>',
-  'hk-moske': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.4h8M6.6 14.4v-2.2c0-2.2 1.6-3.6 3.4-4 1.8.4 3.4 1.8 3.4 4v2.2"/><path d="M10.9 4.6a1.4 1.4 0 10.3 2.4 1.7 1.7 0 01-.3-2.4z" fill="#5B5140" stroke="none"/></g></svg>',
-  'hk-severdighet': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.4l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></g></svg>',
-  'hk-stadion': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="10" rx="4.8" ry="3.4"/><ellipse cx="10" cy="10" rx="2" ry="1.2"/></g></svg>',
-  'hk-stasjon': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="#3F5D78" stroke="#FFFFFF" stroke-width="1.5"/><g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4.6" width="8" height="8.4" rx="2"/><path d="M6 9h8"/><circle cx="8.2" cy="11.2" r=".35" fill="#fff"/><circle cx="11.8" cy="11.2" r=".35" fill="#fff"/><path d="M7.6 13l-1.4 2.4M12.4 13l1.4 2.4"/></g></svg>',
-  'hk-sykehus': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#8A3B2E" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.6v8.8M5.6 10h8.8" stroke-width="2.2" stroke-linecap="butt"/></g></svg>',
-  'hk-tbane': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="#3F5D78" stroke="#FFFFFF" stroke-width="1.5"/><g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.3 6h7.4M10 6v8.6" stroke-width="2.1"/></g></svg>',
-  'hk-trikk': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="#3F5D78" stroke="#FFFFFF" stroke-width="1.5"/><g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.6h4M10 3.6v2.2"/><rect x="6.2" y="5.8" width="7.6" height="7.6" rx="1.8"/><path d="M6.2 9.4h7.6M7.8 13.4l-1.2 2.2M12.2 13.4l1.2 2.2"/></g></svg>',
-  'hk-universitet': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 8.6L10 6l5.2 2.6L10 11.2z"/><path d="M7.2 9.8v2.6c1.6 1.2 4 1.2 5.6 0V9.8M15.2 8.6v3.2"/></g></svg>'
+ "hk-sykehus": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#E5484D\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(4.00 4.00) scale(0.50)\"><path d=\"M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z\"/></g></svg>",
+ "hk-universitet": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#A97B4F\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(4.00 4.00) scale(0.50)\"><path d=\"M12 4 1 9.5l11 5.5 9-4.5V17h2V9.5z\"/><path d=\"M6 13.2v3.3c0 1.7 2.7 3.5 6 3.5s6-1.8 6-3.5v-3.3l-6 3z\"/></g></svg>",
+ "hk-kjopesenter": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#E05A98\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(4.00 4.00) scale(0.50)\"><path d=\"M5.5 8h13l1 13h-15z\"/><path d=\"M9 9V6.5a3 3 0 0 1 6 0V9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/></g></svg>",
+ "hk-kultur": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#9B59C9\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(4.00 4.00) scale(0.50)\"><path d=\"M12 3l9 5v1.5H3V8z\"/><path d=\"M5 11h2.5v7H5zM10.75 11h2.5v7h-2.5zM16.5 11H19v7h-2.5zM3 19.5h18V21H3z\"/></g></svg>",
+ "hk-severdighet": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#8E8E93\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(4.00 4.00) scale(0.50)\"><path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/></g></svg>",
+ "hk-stadion": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#5B7896\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(4.00 4.00) scale(0.50)\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.5\" ry=\"6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"3.6\" ry=\"2.2\"/></g></svg>",
+ "hk-moske": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#4E5BB8\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(4.00 4.00) scale(0.50)\"><path d=\"M4 21v-6.2a8 8 0 0 1 16 0V21z\"/><path d=\"M12 2.6a2.4 2.4 0 1 0 2.3 3.1 1.9 1.9 0 1 1-2.3-3.1z\"/></g></svg>",
+ "hk-fly": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#8E8E93\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(4.00 4.00) scale(0.50)\"><path d=\"M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z\"/></g></svg>",
+ "hk-stasjon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\"><rect x=\"0.75\" y=\"0.75\" width=\"16.5\" height=\"16.5\" rx=\"4\" fill=\"#2F6DB5\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(3.48 3.48) scale(0.46)\"><path d=\"M12 2c-4 0-7 .5-7 4v9.5A3.5 3.5 0 0 0 8.5 19L7 20.5v.5h2l2-2h2l2 2h2v-.5L15.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-3-4-7-4zM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3.5-7H7V6h4zm2 0V6h4v4zm3.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z\"/></g></svg>",
+ "hk-tbane": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\"><rect x=\"0.75\" y=\"0.75\" width=\"16.5\" height=\"16.5\" rx=\"4\" fill=\"#2F6DB5\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(3.48 3.48) scale(0.46)\"><path d=\"M4.5 3.5h15v4h-5.5V21h-4V7.5H4.5z\"/></g></svg>",
+ "hk-trikk": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\"><rect x=\"0.75\" y=\"0.75\" width=\"16.5\" height=\"16.5\" rx=\"4\" fill=\"#2F6DB5\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(3.48 3.48) scale(0.46)\"><path d=\"M19 16.94V8.5c0-2.79-2.61-3.4-6.01-3.49l.76-1.51H17V2H7v1.5h4.75l-.76 1.52C7.86 5.11 5 5.73 5 8.5v8.44c0 1.45 1.19 2.66 2.59 2.97L6 21.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 20h-.08c1.69 0 2.58-1.37 2.58-3.06zM12 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5-4.5H7V9h10z\"/></g></svg>",
+ "hk-buss": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\"><rect x=\"0.75\" y=\"0.75\" width=\"16.5\" height=\"16.5\" rx=\"4\" fill=\"#2F6DB5\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(3.48 3.48) scale(0.46)\"><path d=\"M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4zm3.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm1.5-6H6V6h12z\"/></g></svg>",
+ "hk-ferje": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\"><rect x=\"0.75\" y=\"0.75\" width=\"16.5\" height=\"16.5\" rx=\"4\" fill=\"#2F6DB5\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/><g fill=\"#FFFFFF\" transform=\"translate(3.48 3.48) scale(0.46)\"><path d=\"M20 21c-1.39 0-2.78-.47-4-1.32a6.97 6.97 0 0 1-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99a8.75 8.75 0 0 0 8 0c1.26.65 2.62.99 4 .99h2v-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68a1 1 0 0 0-.66-1.28L20 10.62V6a2 2 0 0 0-2-2h-3V1H9v3H6a2 2 0 0 0-2 2v4.62l-1.29.42a1 1 0 0 0-.66 1.28zM6 6h12v3.97L12 8 6 9.97z\"/></g></svg>",
+ "hk-by": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"3.6\" fill=\"#3A3A3E\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/></svg>"
 };
 const KARTIKON_SKALA = 2;   // dobbel oppløsning, så de er skarpe på mobil
 const ferdigeKartikoner = {};
@@ -426,6 +456,8 @@ function lastKartikoner() {
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(KARTIKONER[navn]);
     });
   }));
+  // hk-hindre er en usynlig firkant på 32 punkter. Laget med samme navn skalerer den etter størrelsen på pinnen.
+  if (!ferdigeKartikoner['hk-hindre']) ferdigeKartikoner['hk-hindre'] = document.createElement('canvas').getContext('2d').createImageData(32 * KARTIKON_SKALA, 32 * KARTIKON_SKALA);
   return kartikonerLastes;
 }
 function brukKartikoner(gl) {
@@ -434,21 +466,53 @@ function brukKartikoner(gl) {
     if (data && !gl.hasImage(e.id)) gl.addImage(e.id, data, { pixelRatio: KARTIKON_SKALA });
   });
 }
+// Navnene i kartet skal ikke havne under pinnene og tallsirklene. MapLibre tegner under Leaflet og vet ikke hvor de står,
+// så posisjonene legges i det usynlige laget hk-hindre i kartstil.json. Navn som ville truffet dem, tegnes ikke.
+// En kartstil uten hk-hindre, for eksempel en eldre en appen har husket, virker som før.
+let hindreGl = null;
+let hindreTid = null;
+function planleggHindre() { clearTimeout(hindreTid); hindreTid = setTimeout(oppdaterHindre, 60); }
+function oppdaterHindre() {
+  if (!hindreGl) return;
+  let kilde = null;
+  try { kilde = hindreGl.getSource('hk-hindre'); } catch (e) { return; }
+  if (!kilde) return;
+  const str = map.getSize(), luft = 80, synlige = new Set(), punkter = [];
+  Object.keys(markers).forEach(function (id) {
+    const m = markers[id];
+    if (klynge.hasLayer(m)) { const f = klynge.getVisibleParent(m); if (f) synlige.add(f); }
+    else if (map.hasLayer(m)) synlige.add(m);
+  });
+  synlige.forEach(function (m) {
+    // tallsirklene er 50 punkter med midten på stedet. Pinnene står på spissen, så midten deres ligger over stedet.
+    const ikon = m.getChildCount ? null : m.options.icon && m.options.icon.options;
+    const st = ikon && ikon.iconSize ? L.point(ikon.iconSize) : L.point(50, 50);
+    const anker = ikon && ikon.iconAnchor ? L.point(ikon.iconAnchor) : st.divideBy(2);
+    const midt = map.latLngToContainerPoint(m.getLatLng()).add(st.divideBy(2)).subtract(anker);
+    if (midt.x < -luft || midt.y < -luft || midt.x > str.x + luft || midt.y > str.y + luft) return;
+    const ll = map.containerPointToLatLng(midt);
+    punkter.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [ll.lng, ll.lat] },
+      properties: { storrelse: Math.max(st.x, st.y) + 10 } });
+  });
+  try { kilde.setData({ type: 'FeatureCollection', features: punkter }); } catch (e) {}
+}
 const RESERVER = new WeakMap();
 function leggTilBakgrunn(kart) {
   const reserve = function () {
     if (kart.getContainer().isConnected) RESERVER.set(kart, L.tileLayer(RESERVE_URL, { attribution: RESERVE_KILDE, maxZoom: 19 }).addTo(kart));
   };
-  Promise.all([lastMaplibre(), lastKartikoner()]).then(function () {
+  Promise.all([lastMaplibre(), lastKartikoner(), hentKartStil()]).then(function (svar) {
     if (!kart.getContainer().isConnected) return;
+    const stil = svar[2];
     let lag, klar = false, stilInne = false, vakt;
-    const gaOver = function () { if (klar) return; klar = true; clearTimeout(vakt); if (lag) kart.removeLayer(lag); reserve(); };
+    const gaOver = function () { if (klar) return; klar = true; clearTimeout(vakt); if (kart === map) hindreGl = null; if (lag) kart.removeLayer(lag); reserve(); };
     vakt = setTimeout(gaOver, 10000);
     try {
-      lag = L.maplibreGL({ style: KART_STIL, attributionControl: { customAttribution: KART_KILDE } }).addTo(kart);
+      lag = L.maplibreGL({ style: stil, attributionControl: { customAttribution: KART_KILDE } }).addTo(kart);
     } catch (e) { lag = null; gaOver(); return; }
     const gl = lag.getMaplibreMap();
     brukKartikoner(gl);
+    if (kart === map) { hindreGl = gl; gl.on('style.load', planleggHindre); }
     // Stilen ligger hos oss og kommer alltid, så den sier ikke om kartserveren svarer. Kartet er først på plass når
     // den første flisa er kommet. Feiler kartdataene før det, eller tar det mer enn ti sekunder, brukes reserveflisene.
     // Andre feil etter at stilen er inne, for eksempel et ikonark som ikke kommer, stopper ikke kartet.
@@ -489,6 +553,8 @@ const klynge = L.markerClusterGroup({
   }
 });
 map.addLayer(klynge);
+map.on('moveend zoomend resize', planleggHindre);
+klynge.on('animationend', planleggHindre);
 
 let HALAL_SPOTS = [];
 const markers = {};
@@ -932,6 +998,7 @@ function render() {
   });
   if (ut.length) klynge.removeLayers(ut);
   if (inn.length) klynge.addLayers(inn);
+  planleggHindre();
 
   oppdaterSkall();
   tegnMobil();
@@ -1877,6 +1944,7 @@ function setActive(id, fromList) {
     if (listeHalv && erMobil() && !fromList) settVisning('kart');
   }
   if (id && markers[id] && byId(id)) { klynge.removeLayer(markers[id]); markers[id].addTo(map); }
+  planleggHindre();
   if (id) {
     const s = byId(id);
     if (!s) return;
