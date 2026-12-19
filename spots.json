@@ -1021,32 +1021,6 @@
     "lastVerified": null
   },
   {
-    "id": "pele-pele",
-    "name": "Pele Pele",
-    "description": "",
-    "bydel": "Grønland",
-    "address": "Smalgangen 31, 0188 Oslo",
-    "lat": 59.9122048,
-    "lng": 10.7603045,
-    "halalStatus": "uavklart",
-    "verification": [
-      {
-        "type": "uavklart",
-        "kilde": null,
-        "tekst": "Halal-status er ikke bekreftet ennå.",
-        "dato": null
-      }
-    ],
-    "cuisines": [
-      "Kylling"
-    ],
-    "price": 2,
-    "phone": "97 25 52 82",
-    "website": "https://pelepele.no",
-    "hours": "Stenger kl. 21",
-    "lastVerified": null
-  },
-  {
     "id": "chaiwala",
     "name": "Chaiwala",
     "description": "",
@@ -1388,7 +1362,7 @@
   },
   {
     "id": "kos-kos-restaurant",
-    "name": "Kos Kos Restaurant",
+    "name": "Koskos",
     "description": "",
     "bydel": "Sentrum",
     "address": "Grensen 10, 0159 Oslo",
@@ -1544,10 +1518,10 @@
   },
   {
     "id": "dayax-restaurent",
-    "name": "Dayax Restaurent",
+    "name": "Jasmin by Dayax",
     "description": "",
     "bydel": "Grønland",
-    "address": "Platous gate 2C, 0190 Oslo",
+    "address": "Platous gate 2A, 0190 Oslo",
     "lat": 59.913106,
     "lng": 10.7667391,
     "halalStatus": "uavklart",
@@ -1857,32 +1831,6 @@
     "lastVerified": null
   },
   {
-    "id": "crispy-clubs",
-    "name": "Crispy Clubs",
-    "description": "",
-    "bydel": "Sentrum",
-    "address": "Storgata 32, 0184 Oslo",
-    "lat": 59.9143632,
-    "lng": 10.7534684,
-    "halalStatus": "uavklart",
-    "verification": [
-      {
-        "type": "uavklart",
-        "kilde": null,
-        "tekst": "Halal-status er ikke bekreftet ennå.",
-        "dato": null
-      }
-    ],
-    "cuisines": [
-      "Kylling"
-    ],
-    "price": 2,
-    "phone": "40 34 66 91",
-    "website": "https://www.crispyclubs.no",
-    "hours": "Stenger kl. 20",
-    "lastVerified": null
-  },
-  {
     "id": "waaberi-restaurant-oslo",
     "name": "Waaberi restaurant Oslo",
     "description": "",
@@ -2119,7 +2067,7 @@
   },
   {
     "id": "namsum-thaimat-halal",
-    "name": "Namsum Thaimat (Halal)",
+    "name": "Namsum Thai & Sushi",
     "description": "",
     "bydel": "Hasle",
     "address": "Hovinveien 39, 0661 Oslo",
@@ -2135,38 +2083,13 @@
       }
     ],
     "cuisines": [
-      "Takeaway"
+      "Thai",
+      "Sushi"
     ],
     "price": 2,
     "phone": null,
     "website": "https://namsum.com",
-    "hours": "Midlertidig stengt",
-    "lastVerified": null
-  },
-  {
-    "id": "digg-burger-lokka-by-jack-donnys",
-    "name": "DIGG BURGER Løkka by JACK DONNYs",
-    "description": "",
-    "bydel": "Grünerløkka",
-    "address": "Thorvald Meyers gate 78C, 0550 Oslo",
-    "lat": 59.9187783,
-    "lng": 10.7597068,
-    "halalStatus": "uavklart",
-    "verification": [
-      {
-        "type": "uavklart",
-        "kilde": null,
-        "tekst": "Halal-status er ikke bekreftet ennå.",
-        "dato": null
-      }
-    ],
-    "cuisines": [
-      "Hamburger"
-    ],
-    "price": 2,
-    "phone": "98 88 85 05",
-    "website": null,
-    "hours": "Midlertidig stengt",
+    "hours": "",
     "lastVerified": null
   },
   {
@@ -2625,7 +2548,7 @@
     "name": "Munch Mania",
     "description": "",
     "bydel": "Ekeberg",
-    "address": "",
+    "address": "Enebakkveien 17A, 0657 Oslo",
     "lat": 59.9072256,
     "lng": 10.7821824,
     "halalStatus": "uavklart",
@@ -3024,11 +2947,11 @@
   },
   {
     "id": "hungry-birds-resturant",
-    "name": "Hungry Birds Resturant",
+    "name": "Hungry Birds Restaurant",
     "chain": "Hungry Birds",
     "description": "",
     "bydel": "Sentrum",
-    "address": "",
+    "address": "Storgata 53D, 0182 Oslo",
     "lat": 59.9166376,
     "lng": 10.7572312,
     "halalStatus": "uavklart",
@@ -3049,36 +2972,6 @@
     "phone": null,
     "website": "https://hungry-birds.no",
     "hours": "",
-    "lastVerified": null
-  },
-  {
-    "id": "hungry-birds",
-    "name": "Hungry Birds",
-    "chain": "Hungry Birds",
-    "description": "",
-    "bydel": "Grønland",
-    "address": "Grønland 30, 0188 Oslo",
-    "lat": 59.912937,
-    "lng": 10.7630866,
-    "halalStatus": "uavklart",
-    "verification": [
-      {
-        "type": "uavklart",
-        "kilde": null,
-        "tekst": "Halal-status er ikke bekreftet ennå.",
-        "dato": null
-      }
-    ],
-    "cuisines": [
-      "Syrisk",
-      "Kylling",
-      "Falafel"
-    ],
-    "price": 2,
-    "phone": "455 72 240",
-    "website": "https://hungry-birds.no",
-    "hours": "Stenger kl. 22",
-    "opens": "11:00",
     "lastVerified": null
   },
   {
@@ -3673,34 +3566,6 @@
     "lastVerified": null
   },
   {
-    "id": "heavenly-strommen",
-    "name": "Heavenly Strømmen",
-    "description": "",
-    "bydel": "Strømmen",
-    "address": "Strømsveien 62, 2010 Strømmen",
-    "lat": 59.9467404,
-    "lng": 11.009293,
-    "halalStatus": "uavklart",
-    "verification": [
-      {
-        "type": "uavklart",
-        "kilde": null,
-        "tekst": "Halal-status er ikke bekreftet ennå.",
-        "dato": null
-      }
-    ],
-    "cuisines": [
-      "Dessert",
-      "Kafé"
-    ],
-    "price": 2,
-    "phone": null,
-    "website": null,
-    "hours": "Stenger kl. 23",
-    "opens": "16:00",
-    "lastVerified": null
-  },
-  {
     "id": "88-street-burger-lorenskog",
     "name": "88 Street Burger Lørenskog",
     "chain": "88 Street Burger",
@@ -3762,9 +3627,9 @@
     "name": "Shashlik",
     "description": "",
     "bydel": "Haslum",
-    "address": "Kirkeveien 97, 1344 Haslum",
-    "lat": 59.9154517,
-    "lng": 10.5614937,
+    "address": "Kirkeveien 85, 1344 Haslum",
+    "lat": 59.917468,
+    "lng": 10.560678,
     "halalStatus": "uavklart",
     "verification": [
       {
@@ -4796,33 +4661,6 @@
     "lastVerified": null
   },
   {
-    "id": "coyo-meksikansk-restaurant-taquilla-bar-sorenga",
-    "name": "Coyo - Meksikansk Restaurant & Taquilla Bar Sørenga",
-    "description": "",
-    "bydel": "Sørenga",
-    "address": "Sørengkaia 165, 0194 Oslo",
-    "lat": 59.9017624,
-    "lng": 10.7512488,
-    "halalStatus": "uavklart",
-    "verification": [
-      {
-        "type": "uavklart",
-        "kilde": null,
-        "tekst": "Halal-status er ikke bekreftet ennå.",
-        "dato": null
-      }
-    ],
-    "cuisines": [
-      "Meksikansk",
-      "Restaurant"
-    ],
-    "price": 3,
-    "phone": "23 68 75 57",
-    "website": "https://coyorestaurant.no",
-    "hours": "",
-    "lastVerified": null
-  },
-  {
     "id": "sultan-radhuset-oslo-food-sweets",
     "name": "Sultan Rådhuset Oslo food & sweets",
     "chain": "Sultan Oslo food & sweets",
@@ -4884,9 +4722,9 @@
     "chain": "Zouq",
     "description": "",
     "bydel": "Sandnes",
-    "address": "St. Olavs gate 43, 4306 Sandnes",
-    "lat": 58.8529,
-    "lng": 5.7332,
+    "address": "Langgata 3, 4306 Sandnes",
+    "lat": 58.8508513,
+    "lng": 5.7330408,
     "halalStatus": "uavklart",
     "verification": [
       {
@@ -4912,9 +4750,9 @@
     "chain": "Zouq",
     "description": "",
     "bydel": "Stavanger",
-    "address": "Pedersgata 12, 4013 Stavanger",
-    "lat": 58.9711,
-    "lng": 5.7369,
+    "address": "Nytorget 18, 4013 Stavanger",
+    "lat": 58.9703235,
+    "lng": 5.7394297,
     "halalStatus": "uavklart",
     "verification": [
       {
@@ -4939,10 +4777,10 @@
     "id": "mathus-grill",
     "name": "Mathus Grill",
     "description": "",
-    "bydel": "Grünerløkka",
-    "address": "Lakkegata 71, 0562 Oslo",
-    "lat": 59.9189,
-    "lng": 10.7633,
+    "bydel": "Vestli",
+    "address": "Vestlisvingen 188, 0969 Oslo",
+    "lat": 59.972501,
+    "lng": 10.928451,
     "halalStatus": "uavklart",
     "verification": [
       {
@@ -4955,32 +4793,6 @@
     "cuisines": [
       "Hurtigmat",
       "Grill"
-    ],
-    "price": 2,
-    "phone": null,
-    "website": null,
-    "hours": "",
-    "lastVerified": null
-  },
-  {
-    "id": "soulcake-grunerlokka",
-    "name": "Soulcake Grünerløkka",
-    "description": "",
-    "bydel": "Grünerløkka",
-    "address": "Thorvald Meyers gate 56A, 0552 Oslo",
-    "lat": 59.9238,
-    "lng": 10.7589,
-    "halalStatus": "uavklart",
-    "verification": [
-      {
-        "type": "uavklart",
-        "kilde": null,
-        "tekst": "Halal-status er ikke bekreftet ennå.",
-        "dato": null
-      }
-    ],
-    "cuisines": [
-      "Bakeri"
     ],
     "price": 2,
     "phone": null,
@@ -5115,6 +4927,681 @@
     "cuisines": [
       "Hurtigmat",
       "Takeaway"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "jamal-s-falafel",
+    "name": "Jamal's Falafel",
+    "description": "",
+    "bydel": "Grünerløkka",
+    "address": "Heimdalsgata 2C, 0561 Oslo",
+    "lat": 59.9185633,
+    "lng": 10.7620123,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Falafel",
+      "Vegansk"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": "https://jamalsfalafel.no",
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "seasons-restaurant-bar",
+    "name": "Seasons Restaurant & Bar",
+    "description": "",
+    "bydel": "Lillestrøm",
+    "address": "Torvet 3, 2000 Lillestrøm",
+    "lat": 59.9558716,
+    "lng": 11.0496821,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Midtøsten",
+      "Restaurant"
+    ],
+    "price": 2,
+    "phone": "939 64 768",
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "burgerstation",
+    "name": "Burgerstation",
+    "description": "",
+    "bydel": "Bryn",
+    "address": "Østensjøveien 45, 0667 Oslo",
+    "lat": 59.9093217,
+    "lng": 10.8131112,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Hamburger",
+      "Hurtigmat"
+    ],
+    "price": 2,
+    "phone": "98 44 94 84",
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "jordal-haveli",
+    "name": "Jordal Haveli",
+    "description": "",
+    "bydel": "Vålerenga",
+    "address": "Strømsveien 22A, 0657 Oslo",
+    "lat": 59.908832,
+    "lng": 10.7863788,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Indisk",
+      "Pakistansk"
+    ],
+    "price": 2,
+    "phone": "22 68 87 48",
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "crave-burgers-doner-sarpsborg",
+    "name": "Crave Burgers & Døner Sarpsborg",
+    "description": "",
+    "bydel": "Sarpsborg",
+    "address": "St. Marie gate 95, Sarpsborg",
+    "lat": 59.2825057,
+    "lng": 11.1142309,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Hamburger",
+      "Kebab"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "babylon-pizza-vestby",
+    "name": "Babylon Pizza Vestby",
+    "chain": "Babylon Pizza",
+    "description": "",
+    "bydel": "Vestby",
+    "address": "Sentrumsveien 1, Vestby",
+    "lat": 59.6031172,
+    "lng": 10.7485305,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Pizza",
+      "Kebab"
+    ],
+    "price": 2,
+    "phone": "64 95 58 88",
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "babylon-pizza-as",
+    "name": "Babylon Pizza Ås",
+    "chain": "Babylon Pizza",
+    "description": "",
+    "bydel": "Ås",
+    "address": "Brekkeveien 3H, Ås",
+    "lat": 59.6636019,
+    "lng": 10.7929767,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Pizza",
+      "Kebab"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "melt-restaurant-cafe",
+    "name": "Melt Restaurant & Cafe",
+    "description": "",
+    "bydel": "Grimstad",
+    "address": "Storgaten 15, Grimstad",
+    "lat": 58.3413436,
+    "lng": 8.5931643,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Pizza",
+      "Hamburger",
+      "Kebab"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "zeno-burger-strommen",
+    "name": "Zeno Burger Strømmen",
+    "description": "",
+    "bydel": "Strømmen",
+    "address": "Strømsveien 62, 2010 Strømmen",
+    "lat": 59.9467404,
+    "lng": 11.009293,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Hamburger"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "babbit",
+    "name": "Babbit",
+    "description": "",
+    "bydel": "Kløfta",
+    "address": "",
+    "lat": 60.0758727,
+    "lng": 11.1413707,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Restaurant"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "greverud-grill-indisk",
+    "name": "Greverud Grill & Indisk",
+    "description": "",
+    "bydel": "Greverud",
+    "address": "Flåtestadveien 3, 1415 Oppegård",
+    "lat": 59.7737053,
+    "lng": 10.8026666,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Grill",
+      "Indisk",
+      "Pizza"
+    ],
+    "price": 2,
+    "phone": "92 92 14 44",
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "rosto",
+    "name": "Rosto",
+    "description": "",
+    "bydel": "Grønland",
+    "address": "Grønland 30, 0188 Oslo",
+    "lat": 59.9127958,
+    "lng": 10.7628961,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Hurtigmat",
+      "Hamburger"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "linderud-pizza-grill",
+    "name": "Linderud Pizza Grill",
+    "description": "",
+    "bydel": "Linderud",
+    "address": "Linderudveien 2, 0594 Oslo",
+    "lat": 59.9412321,
+    "lng": 10.8392369,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Pizza",
+      "Kebab",
+      "Hamburger"
+    ],
+    "price": 2,
+    "phone": "22 64 54 22",
+    "website": "https://linderudpizza.no",
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "twintea-bryn",
+    "name": "Twintea Bryn",
+    "description": "",
+    "bydel": "Bryn",
+    "address": "Østensjøveien 79, 0667 Oslo",
+    "lat": 59.9038585,
+    "lng": 10.8217538,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Kafé"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "kebab-house-ski",
+    "name": "Kebab House Ski",
+    "description": "",
+    "bydel": "Ski",
+    "address": "",
+    "lat": 59.7194168,
+    "lng": 10.8361978,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Kebab"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "jettz-burger-lillestrom",
+    "name": "Jettz Burger Lillestrøm",
+    "chain": "Jettz Burger",
+    "description": "",
+    "bydel": "Lillestrøm",
+    "address": "Torvet 1A, 2000 Lillestrøm",
+    "lat": 59.9557559,
+    "lng": 11.0485104,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Hamburger"
+    ],
+    "price": 3,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "jettz-burger-majorstuen",
+    "name": "Jettz Burger Majorstuen",
+    "chain": "Jettz Burger",
+    "description": "",
+    "bydel": "Majorstuen",
+    "address": "Kirkeveien 46A, Oslo",
+    "lat": 59.9274851,
+    "lng": 10.7126815,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Hamburger"
+    ],
+    "price": 3,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "jettz-burger-sarpsborg",
+    "name": "Jettz Burger Sarpsborg",
+    "chain": "Jettz Burger",
+    "description": "",
+    "bydel": "Sarpsborg",
+    "address": "Per Gyntveien 30, Sarpsborg",
+    "lat": 59.3005521,
+    "lng": 11.1125011,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Hamburger"
+    ],
+    "price": 3,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "jettz-burger-fredrikstad",
+    "name": "Jettz Burger Fredrikstad",
+    "chain": "Jettz Burger",
+    "description": "",
+    "bydel": "Fredrikstad",
+    "address": "Stortorvet 5, 1607 Fredrikstad",
+    "lat": 59.2135233,
+    "lng": 10.9365578,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Hamburger"
+    ],
+    "price": 3,
+    "phone": "40 40 05 04",
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "the-loaded-spot",
+    "name": "The Loaded Spot",
+    "description": "",
+    "bydel": "Lillestrøm",
+    "address": "Stortorget, Lillestrøm",
+    "lat": 59.9573835,
+    "lng": 11.0519315,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Kylling",
+      "Grill"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "33-street-food-fredrikstad",
+    "name": "33 Street Food Fredrikstad",
+    "description": "",
+    "bydel": "Fredrikstad",
+    "address": "Storveien 81A, 1621 Gressvik",
+    "lat": 59.216788,
+    "lng": 10.9054273,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Pizza",
+      "Hamburger"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "kufiyah",
+    "name": "Kufiyah",
+    "description": "",
+    "bydel": "Grønland",
+    "address": "",
+    "lat": 59.9124832,
+    "lng": 10.7628388,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Restaurant"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "al-madina-chicken",
+    "name": "Al Madina Chicken",
+    "description": "",
+    "bydel": "Grønland",
+    "address": "",
+    "lat": 59.9129294,
+    "lng": 10.7640694,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Kylling"
+    ],
+    "price": 2,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "zouq-sandvika",
+    "name": "Zouq Sandvika",
+    "chain": "Zouq",
+    "description": "",
+    "bydel": "Sandvika",
+    "address": "Rådmann Halmrasts vei 2, 1337 Sandvika",
+    "lat": 59.8906857,
+    "lng": 10.5259155,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Pakistansk",
+      "Restaurant"
+    ],
+    "price": 3,
+    "phone": null,
+    "website": null,
+    "hours": "",
+    "lastVerified": null
+  },
+  {
+    "id": "nfc-north-fried-chicken-gunerius",
+    "name": "NFC - North Fried Chicken - Gunerius",
+    "description": "",
+    "bydel": "Sentrum",
+    "address": "Storgata 32, 0184 Oslo",
+    "lat": 59.9142382,
+    "lng": 10.7532984,
+    "halalStatus": "uavklart",
+    "verification": [
+      {
+        "type": "uavklart",
+        "kilde": null,
+        "tekst": "Halal-status er ikke bekreftet ennå.",
+        "dato": null
+      }
+    ],
+    "cuisines": [
+      "Kylling",
+      "Hurtigmat"
     ],
     "price": 2,
     "phone": null,

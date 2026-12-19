@@ -180,7 +180,37 @@ const ENGELSK = {
   'Vi bruker opplysningene bare til å oppdatere stedet og til å kontakte deg om det.': 'We only use this information to update the place and to contact you about it.',
   'Lim inn en lenke her, eller svar på e-posten fra oss med logoen som vedlegg. Helst kvadratisk, PNG eller SVG. Vi bruker bare logoer stedet har sendt oss selv.':
     'Paste a link here, or reply to our email with the logo attached. Square if possible, PNG or SVG. We only use logos the place has sent us itself.',
-  'Statusen er ikke bekreftet ennå.': 'The status is not confirmed yet.'
+  'Statusen er ikke bekreftet ennå.': 'The status is not confirmed yet.',
+  // Ramadan
+  'Iftar': 'Iftar', 'Ramadan': 'Ramadan', 'Åpningstider i Ramadan': 'Opening hours in Ramadan', 'Fra stedet': 'From the place',
+  'Har iftar-tilbud i Ramadan': 'Has an iftar offer in Ramadan', 'Vis bare steder som har lagt inn iftar-meny eller buffet': 'Only show places that have added an iftar menu or buffet',
+  'med iftar': 'with iftar', 'Iftar-tilbud': 'Iftar offer', 'Har iftar-tilbud': 'Has an iftar offer',
+  'Ingen steder har lagt inn iftar-tilbud ennå.': 'No places have added an iftar offer yet.',
+  'Har dere iftar-meny eller buffet i Ramadan?': 'Do you have an iftar menu or buffet in Ramadan?', 'Vet ikke ennå': 'Not sure yet',
+  'Fortell kort om iftar-tilbudet': 'Tell us briefly about the iftar offer', 'F.eks. iftar-buffet 349 kr': 'E.g. iftar buffet 349 kr',
+  'Har dere andre åpningstider i Ramadan?': 'Do you have different opening hours in Ramadan?', 'F.eks. åpent til kl. 02': 'E.g. open until 2 am',
+  'Høyst 80 tegn. Teksten vises på stedssiden i Ramadan.': 'Up to 80 characters. The text is shown on the place page in Ramadan.',
+  // Ramadan-skjemaet (halalkartet.no/#ramadan)
+  'Ramadan på Halalkartet': 'Ramadan on Halalkartet',
+  'Har dere Ramadan-kampanjer, buffet eller egne åpningstider i Ramadan? Fyll ut skjemaet, så vises det på restauranten i Halalkartet.':
+    'Do you have Ramadan offers, a buffet or different opening hours in Ramadan? Fill in the form and it will be shown on your restaurant in Halalkartet.',
+  'Har dere kampanje eller buffet, får restauranten Ramadan-merket på kartet, så flere finner dere.': 'If you have an offer or a buffet, your restaurant gets the Ramadan mark on the map, so more people find you.',
+  'Ramadan-skjemaet': 'The Ramadan form', 'Fyll ut skjemaet': 'Fill in the form', 'Kampanje': 'Offer',
+  'Har dere Ramadan-kampanjer eller buffet?': 'Do you have Ramadan offers or a buffet?',
+  'Fortell kort om kampanjen': 'Tell us briefly about the offer', 'F.eks. Ramadan-buffet 349 kr': 'E.g. Ramadan buffet 349 kr',
+  'Høyst 80 tegn. Teksten vises på stedssiden.': 'Up to 80 characters. The text is shown on the place page.',
+  'Må man bestille bord?': 'Do guests need to book a table?', 'Anbefales': 'Recommended',
+  'Serverer dere suhur, maten før soloppgang?': 'Do you serve suhur, the meal before dawn?',
+  'Noe mer vi bør vite?': 'Anything else we should know?',
+  'Jeg bekrefter at opplysningene stemmer, og at Halalkartet kan vise dem på stedssiden i Ramadan.':
+    'I confirm that the information is correct, and that Halalkartet may show it on the place page in Ramadan.',
+  'Send Ramadan-skjemaet': 'Send the Ramadan form',
+  'Takk! Vi legger inn opplysningene og viser dem på kartet i Ramadan. Er noe uklart, tar vi kontakt.':
+    'Thank you! We will add the information and show it on the map in Ramadan. If anything is unclear, we will get in touch.',
+  'Vi bruker opplysningene bare til å vise Ramadan-tilbudet på stedet og til å kontakte deg om det.':
+    'We only use this information to show the Ramadan offer on the place and to contact you about it.',
+  'Har dere Ramadan-kampanjer eller egne åpningstider i Ramadan?': 'Do you have Ramadan offers or different opening hours in Ramadan?',
+  'Fyll ut Ramadan-skjemaet': 'Fill in the Ramadan form'
 };
 // tekster med markup, slått opp med en egen nøkkel
 const ENGELSK_HTML = {
@@ -324,7 +354,9 @@ L.control.zoom({ position: 'topright' }).addTo(map);
 // Bakgrunnskartet er vektorfliser fra OpenFreeMap: gratis, uten nøkkel og uten grense.
 // MapLibre tegner dem og hentes først når pinnene står, så siden ikke venter på det.
 // Lastes ikke MapLibre eller stilen, brukes OpenStreetMaps egne fliser i stedet.
-const KART_STIL = 'https://tiles.openfreemap.org/styles/positron';
+// Stilen er Halalkartets egen: kartstil.json, bygget på OpenFreeMaps «Bright». Den ligger ved siden av index.html,
+// også i appen, og har fargene, de norske navnene og symbolene selv.
+const KART_STIL = 'kartstil.json';
 // I appen ligger MapLibre i appen selv, i de samme versjonene, så kartet ikke venter på en ekstra nedlasting.
 const MAPLIBRE = APP ? [
   ['link', 'vendor/maplibre-gl.css'],
@@ -338,18 +370,6 @@ const MAPLIBRE = APP ? [
 const KART_KILDE = '<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
 const RESERVE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const RESERVE_KILDE = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
-// Varme farger i stedet for Positrons kalde grå. Bakgrunnen er den samme som #map har mens kartet lastes.
-const KART_FARGER = {
-  'background': ['background-color', '#EAE4D6'],
-  'landuse_residential': ['fill-color', '#E5DFD1'],
-  'building': ['fill-color', '#DFD8CA'],
-  'park': ['fill-color', '#DCE3D0'],
-  'landcover_wood': ['fill-color', '#D3DCC6'],
-  'water': ['fill-color', '#C3D5DB'],
-  'waterway': ['line-color', '#C3D5DB'],
-  'road_area_pier': ['fill-color', '#EAE4D6'],
-  'road_pier': ['line-color', '#EAE4D6']
-};
 
 let maplibreLastes = null;
 function lastMaplibre() {
@@ -367,12 +387,51 @@ function lastMaplibre() {
   }, Promise.resolve()).then(function () { if (!window.maplibregl || !L.maplibreGL) throw new Error('MapLibre mangler'); });
   return maplibreLastes;
 }
-// Varme farger, og stedsnavn på norsk der Positron ville vist de engelske
-function fargelegg(gl) {
-  Object.entries(KART_FARGER).forEach(function ([lag, [egenskap, farge]]) { if (gl.getLayer(lag)) gl.setPaintProperty(lag, egenskap, farge); });
-  gl.getStyle().layers.forEach(function (l) {
-    if (l.type === 'symbol' && /name_en/.test(JSON.stringify(gl.getLayoutProperty(l.id, 'text-field') || '')))
-      gl.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name'], ['get', 'name:latin']]);
+// Halalkartets egne kartsymboler. kartstil.json viser til dem med navn som begynner på «hk-».
+// Symbolene tegnes fra SVG her, så kartet henter ingenting utenfor tiles.openfreemap.org.
+// MapLibre spør etter et symbol når det trengs (styleimagemissing) og må få det med en gang,
+// så symbolene tegnes ferdig på forhånd, samtidig som MapLibre lastes.
+const KARTIKONER = {
+  'hk-buss': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="#3F5D78" stroke="#FFFFFF" stroke-width="1.5"/><g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.8" y="4.8" width="8.4" height="9" rx="1.8"/><path d="M5.8 9.6h8.4M7.4 13.8v1.6M12.6 13.8v1.6"/></g></svg>',
+  'hk-by': '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.4" fill="#3A362F" stroke="#F7F3EA" stroke-width="1.5"/></svg>',
+  'hk-ferje': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="#3F5D78" stroke="#FFFFFF" stroke-width="1.5"/><g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11.6h10l-1.6 3H6.6z"/><path d="M7.4 11.6V8.4h5.2v3.2M10 8.4V6"/></g></svg>',
+  'hk-fly': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.8v10.4M10 9l-4.6 2.2M10 9l4.6 2.2M10 14.2l-2 1.2M10 14.2l2 1.2"/></g></svg>',
+  'hk-kjopesenter': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 8h7.6l-.7 6.6H6.9z"/><path d="M8.2 8V7a1.8 1.8 0 013.6 0v1"/></g></svg>',
+  'hk-kultur': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 8.2L10 5.6l4.4 2.6zM6.6 8.2v5M10 8.2v5M13.4 8.2v5M5.4 14h9.2"/></g></svg>',
+  'hk-moske': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.4h8M6.6 14.4v-2.2c0-2.2 1.6-3.6 3.4-4 1.8.4 3.4 1.8 3.4 4v2.2"/><path d="M10.9 4.6a1.4 1.4 0 10.3 2.4 1.7 1.7 0 01-.3-2.4z" fill="#5B5140" stroke="none"/></g></svg>',
+  'hk-severdighet': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.4l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></g></svg>',
+  'hk-stadion': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="10" rx="4.8" ry="3.4"/><ellipse cx="10" cy="10" rx="2" ry="1.2"/></g></svg>',
+  'hk-stasjon': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="#3F5D78" stroke="#FFFFFF" stroke-width="1.5"/><g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4.6" width="8" height="8.4" rx="2"/><path d="M6 9h8"/><circle cx="8.2" cy="11.2" r=".35" fill="#fff"/><circle cx="11.8" cy="11.2" r=".35" fill="#fff"/><path d="M7.6 13l-1.4 2.4M12.4 13l1.4 2.4"/></g></svg>',
+  'hk-sykehus': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#8A3B2E" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.6v8.8M5.6 10h8.8" stroke-width="2.2" stroke-linecap="butt"/></g></svg>',
+  'hk-tbane': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="#3F5D78" stroke="#FFFFFF" stroke-width="1.5"/><g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.3 6h7.4M10 6v8.6" stroke-width="2.1"/></g></svg>',
+  'hk-trikk': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="#3F5D78" stroke="#FFFFFF" stroke-width="1.5"/><g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.6h4M10 3.6v2.2"/><rect x="6.2" y="5.8" width="7.6" height="7.6" rx="1.8"/><path d="M6.2 9.4h7.6M7.8 13.4l-1.2 2.2M12.2 13.4l1.2 2.2"/></g></svg>',
+  'hk-universitet': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="#FFFFFF" stroke="#8C7F67" stroke-width="1.4"/><g fill="none" stroke="#5B5140" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 8.6L10 6l5.2 2.6L10 11.2z"/><path d="M7.2 9.8v2.6c1.6 1.2 4 1.2 5.6 0V9.8M15.2 8.6v3.2"/></g></svg>'
+};
+const KARTIKON_SKALA = 2;   // dobbel oppløsning, så de er skarpe på mobil
+const ferdigeKartikoner = {};
+let kartikonerLastes = null;
+function lastKartikoner() {
+  if (!kartikonerLastes) kartikonerLastes = Promise.all(Object.keys(KARTIKONER).map(function (navn) {
+    return new Promise(function (ok) {
+      const img = new Image();
+      img.onload = function () {
+        const c = document.createElement('canvas');
+        c.width = img.width * KARTIKON_SKALA; c.height = img.height * KARTIKON_SKALA;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        ferdigeKartikoner[navn] = ctx.getImageData(0, 0, c.width, c.height);
+        ok();
+      };
+      img.onerror = ok;
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(KARTIKONER[navn]);
+    });
+  }));
+  return kartikonerLastes;
+}
+function brukKartikoner(gl) {
+  gl.on('styleimagemissing', function (e) {
+    const data = ferdigeKartikoner[e.id];
+    if (data && !gl.hasImage(e.id)) gl.addImage(e.id, data, { pixelRatio: KARTIKON_SKALA });
   });
 }
 const RESERVER = new WeakMap();
@@ -380,17 +439,22 @@ function leggTilBakgrunn(kart) {
   const reserve = function () {
     if (kart.getContainer().isConnected) RESERVER.set(kart, L.tileLayer(RESERVE_URL, { attribution: RESERVE_KILDE, maxZoom: 19 }).addTo(kart));
   };
-  lastMaplibre().then(function () {
+  Promise.all([lastMaplibre(), lastKartikoner()]).then(function () {
     if (!kart.getContainer().isConnected) return;
-    let lag, klar = false;
+    let lag, klar = false, stilInne = false, vakt;
     const gaOver = function () { if (klar) return; klar = true; clearTimeout(vakt); if (lag) kart.removeLayer(lag); reserve(); };
-    const vakt = setTimeout(gaOver, 10000);
+    vakt = setTimeout(gaOver, 10000);
     try {
       lag = L.maplibreGL({ style: KART_STIL, attributionControl: { customAttribution: KART_KILDE } }).addTo(kart);
     } catch (e) { lag = null; gaOver(); return; }
     const gl = lag.getMaplibreMap();
-    gl.once('style.load', function () { if (klar) return; klar = true; clearTimeout(vakt); fargelegg(gl); });
-    gl.on('error', function () { if (!klar) gaOver(); });
+    brukKartikoner(gl);
+    // Stilen ligger hos oss og kommer alltid, så den sier ikke om kartserveren svarer. Kartet er først på plass når
+    // den første flisa er kommet. Feiler kartdataene før det, eller tar det mer enn ti sekunder, brukes reserveflisene.
+    // Andre feil etter at stilen er inne, for eksempel et ikonark som ikke kommer, stopper ikke kartet.
+    gl.once('style.load', function () { if (klar) return; stilInne = true; clearTimeout(vakt); vakt = setTimeout(gaOver, 10000); });
+    gl.on('sourcedata', function (e) { if (!klar && e.tile) { klar = true; clearTimeout(vakt); } });
+    gl.on('error', function (e) { if (!klar && (!stilInne || (e && e.sourceId))) gaOver(); });
   }).catch(reserve);
 }
 // Appen kan bli åpnet uten nett. Da står kartet på reserveflisene, og det riktige kartet prøves igjen når nettet er tilbake.
@@ -587,11 +651,11 @@ function initApp() {
   });
   kobleKort();
 
-  ['search', 'fBydel', 'fCuisine', 'fPrice', 'fAlkohol', 'fSort'].forEach(id => {
+  ['search', 'fBydel', 'fCuisine', 'fPrice', 'fAlkohol', 'fIftar', 'fSort'].forEach(id => {
     const x = el(id);
     if (x) x.addEventListener('input', render);
   });
-  ['fBydel', 'fCuisine', 'fPrice', 'fAlkohol'].forEach(function (id) {
+  ['fBydel', 'fCuisine', 'fPrice', 'fAlkohol', 'fIftar'].forEach(function (id) {
     const x = el(id);
     if (x) x.addEventListener('change', foelgFilter);
   });
@@ -620,6 +684,7 @@ function initApp() {
   wireStott();
   wireTipsForm();
   wireEierForm();
+  wireRamadanForm();
   merkSkjemaUtenMottak();
   wirePopupActions();
   wireShortcuts();
@@ -628,6 +693,7 @@ function initApp() {
   applyHash();
   window.addEventListener('hashchange', function () { if (location.hash.slice(1) !== encodeURIComponent(activeId || '')) applyHash(); });
   apneIgjen();
+  ramadanTegnet = true;
 
 }
 
@@ -652,6 +718,7 @@ function visNyeSteder() {
 }
 // straks: bytt med en gang. Ellers venter de nye stedene til neste gang appen hentes fram.
 function sjekkNyeSteder(straks) {
+  hentInnstillinger();
   hentFerske().then(function (liste) {
     if (!liste || JSON.stringify(liste) === stederVist) return;
     if (straks) visNyeSteder(); else nyeStederVenter = true;
@@ -758,6 +825,63 @@ function foldeTegn(t) {
     .replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/aa/g, 'a');
 }
 
+// ---------- Ramadan ----------
+// Bryteren ligger i innstillinger.json ved siden av index.html: "ramadan" er "av", "skjema" eller "på".
+//   av:     ingenting om Ramadan vises, og Ramadan-skjemaet kan ikke åpnes
+//   skjema: bare Ramadan-skjemaet og lenken til det i eierskjemaet er åpne, til restaurantene før Ramadan
+//   på:     alt vises: Ramadan-filteret, merket og boksen på stedssiden, og skjemaet
+// Nettsiden og appen henter fila hver gang de starter, så bryteren virker uten ny versjon av appen.
+// Det siste valget huskes og gjelder når fila ikke kan hentes. Finnes ikke fila, er Ramadan av.
+// ?ramadan=1 viser alt for å teste, ?ramadan=0 skjuler alt.
+const INNSTILLINGER_URL = APP ? 'https://halalkartet.no/innstillinger.json' : 'innstillinger.json';
+const RAMADAN_NOKKEL = 'halalkartet-ramadan';
+const ramadanValg = function (v) {
+  v = String(v === true ? 'på' : v == null ? '' : v).trim().toLowerCase();
+  return v === 'på' || v === 'pa' ? 'på' : v === 'skjema' ? 'skjema' : 'av';
+};
+let ramadanModus = (function () { try { return ramadanValg(localStorage.getItem(RAMADAN_NOKKEL)); } catch (e) { return 'av'; } })();
+let ramadanTegnet = false;   // sann når siden har tegnet seg første gang
+const ramadanTving = (function () {
+  try { const v = new URLSearchParams(location.search).get('ramadan'); return v === '1' ? true : v === '0' ? false : null; } catch (e) { return null; }
+})();
+const erRamadan = function () { return ramadanTving !== null ? ramadanTving : ramadanModus === 'på'; };
+const ramadanSkjemaApent = function () { return ramadanTving !== null ? ramadanTving : ramadanModus !== 'av'; };
+// lenken til Ramadan-skjemaet i eierskjemaet vises bare når skjemaet er åpent
+function merkRamadan() { document.documentElement.classList.toggle('ramadan-skjema', ramadanSkjemaApent()); }
+function settRamadan(valg) {
+  const nytt = ramadanValg(valg), endret = nytt !== ramadanModus;
+  ramadanModus = nytt;
+  try { localStorage.setItem(RAMADAN_NOKKEL, nytt); } catch (e) {}
+  merkRamadan();
+  if (!endret || !ramadanTegnet) return;
+  // bryteren er slått av eller på etter at siden ble tegnet: det som avhenger av den, tegnes på nytt
+  render();
+  if (!el('detalj').hidden && detaljId && byId(detaljId)) {
+    if (detaljKart) { detaljKart.remove(); detaljKart = null; }
+    el('detalj').innerHTML = detaljHtml(byId(detaljId));
+    tegnDetaljKart(byId(detaljId));
+  }
+  // en eier som kom inn med lenken til skjemaet før svaret var kommet, får det opp nå
+  if (/^#ramadan/.test(location.hash) && ramadanSkjemaApent() && !el('infoScrim').classList.contains('open')) applyHash();
+}
+function hentInnstillinger() {
+  return fetch(INNSTILLINGER_URL, { cache: 'no-cache' })
+    .then(function (r) { if (r.ok) return r.json(); if (r.status === 404) return { ramadan: 'av' }; throw new Error('HTTP ' + r.status); })
+    .then(function (d) { settRamadan(d && d.ramadan); })
+    .catch(function () {});
+}
+merkRamadan();
+hentInnstillinger();
+// "ramadan": { "iftar": "ja", "tekst": "...", "tekst_en": "...", "apningstider": "...", "apningstider_en": "..." } i spots.json
+const harIftar = s => !!(s.ramadan && s.ramadan.iftar === 'ja');
+const ramadanFelt = function (s, felt) {
+  const r = s.ramadan || {};
+  return String((sprak === 'en' && r[felt + '_en']) || r[felt] || '').trim().slice(0, 120);
+};
+function iftarMerke(s) {
+  return erRamadan() && harIftar(s) ? '<span class="iftar-merke">' + IKON.maane + '<span>' + T('Ramadan') + '</span></span>' : '';
+}
+
 function currentFilters() {
   return {
     q: el('search').value.trim().toLowerCase(),
@@ -765,6 +889,7 @@ function currentFilters() {
     cuisine: el('fCuisine').value,
     price: el('fPrice') ? el('fPrice').value : '',
     alkohol: el('fAlkohol') ? el('fAlkohol').value : '',
+    iftar: el('fIftar') && erRamadan() ? el('fIftar').value : '',
     sort: el('fSort') ? el('fSort').value : ''
   };
 }
@@ -773,6 +898,7 @@ function passes(s, f) {
   if (f.cuisine && !s.cuisines.includes(f.cuisine)) return false;
   if (f.price && String(s.price) !== f.price) return false;
   if (f.alkohol === 'uten' && s.alcohol) return false;
+  if (f.iftar === 'ja' && !harIftar(s)) return false;
   if (f.q) {
     const raa = s.name + ' ' + s.cuisines.join(' ') + ' ' + s.cuisines.map(function (c) { return ENGELSK[c] || ''; }).join(' ') + ' ' + s.bydel + ' ' + (s.address || '');
     const bokstavrett = /[æøå]/.test(f.q);
@@ -837,7 +963,8 @@ const IKON = {
   hake:   '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7.5"/></svg>',
   pil:    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
   x:      '<svg class="x" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-  klokke: '<svg class="klokke" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>'
+  klokke: '<svg class="klokke" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>',
+  maane:  '<svg class="maane" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 13.6A8.6 8.6 0 1 1 10.4 3.5a6.7 6.7 0 0 0 10.1 10.1z"/></svg>'
 };
 
 function byggHurtigrad() {
@@ -862,6 +989,13 @@ function byggHurtigrad() {
     if (trinnTomt(0)) { trinnTomtBeskjed(); track('hurtigfilter_venter'); return; }
     strict = strict === 0 ? 2 : 0; applyStrict(); track('hurtigfilter', { filter: 'kun_verifisert' }); render();
   } });
+  if (erRamadan()) {
+    const ingen = !HALAL_SPOTS.some(harIftar), pa = el('fIftar').value === 'ja';
+    brikke(IKON.maane + esc(T('Ramadan')), { hurtig: 'iftar', trykket: pa, av: ingen && !pa, etikett: T('Har iftar-tilbud i Ramadan'), klikk: function () {
+      if (ingen && !pa) { toast(T('Ingen steder har lagt inn iftar-tilbud ennå.'), null, 4000, IKON.maane); return; }
+      el('fIftar').value = pa ? '' : 'ja'; track('hurtigfilter', { filter: 'iftar' }); render();
+    } });
+  }
   const felt = [['fCuisine', kjokkenOrd(), 'kjokken'], ['fPrice', 'Pris', 'pris'], ['fBydel', 'Område', 'omrade']];
   felt.filter(function (d) { return el(d[0]).value; }).concat(felt.filter(function (d) { return !el(d[0]).value; }))
     .forEach(function (d) {
@@ -883,6 +1017,7 @@ function filterTekst() {
   const sok = el('search').value.trim();
   if (sok) deler.push('«' + sok + '»');
   if (el('fAlkohol').value) deler.push(T('uten kjent alkohol'));
+  if (erRamadan() && el('fIftar').value) deler.push(T('med iftar'));
   if (!alleStatuser()) deler.push(T(strict === 0 ? 'kun verifisert' : strict === 1 ? 'uten uavklarte' : 'utvalgte statuser'));
   if (el('fCuisine').value) deler.push(sprak === 'en' ? T(el('fCuisine').value) : el('fCuisine').value.toLowerCase());
   if (el('fBydel').value) deler.push(el('fBydel').value);
@@ -960,6 +1095,9 @@ function tegnFilterark(antall) {
     '<section class="fa-del" data-del="alkohol"><div class="fa-rad"><div><h3>' + T('Uten alkohol') + '</h3>' +
       '<p>' + T('Skjul steder som serverer alkohol') + '</p></div>' +
       '<button type="button" class="bryter" role="switch" aria-label="' + T('Uten alkohol') + '" aria-checked="' + (el('fAlkohol').value === 'uten') + '" data-bryter="alkohol"></button></div></section>' +
+    (erRamadan() ? '<section class="fa-del fa-ramadan" data-del="iftar"><div class="fa-rad"><div><h3>' + IKON.maane + T('Ramadan') + '</h3>' +
+      '<p>' + T('Vis bare steder som har lagt inn iftar-meny eller buffet') + '</p></div>' +
+      '<button type="button" class="bryter" role="switch" aria-label="' + T('Har iftar-tilbud i Ramadan') + '" aria-checked="' + (el('fIftar').value === 'ja') + '" data-bryter="iftar"></button></div></section>' : '') +
     '<section class="fa-del" data-del="kjokken"><h3>' + T(kjokkenOrd()) + '</h3>' + brikker('fCuisine', 'kjokken', telling('cuisines'), 6) + '</section>' +
     '<section class="fa-del" data-del="omrade"><h3>' + T('Område') + '</h3>' + brikker('fBydel', 'omrade', telling('bydel'), 8) + '</section>' +
     '<section class="fa-del" data-del="pris"><h3>' + T('Pris') + '</h3><div class="fa-pris">' + ['1', '2', '3'].map(function (v) {
@@ -1024,6 +1162,7 @@ function wireMobilskall() {
     if (b.dataset.velg) velgEn(b.dataset.velg, b.dataset.v);
     else if (b.dataset.flere) { faVisAlle[b.dataset.flere] = !faVisAlle[b.dataset.flere]; oppdaterSkall(); }
     else if (b.dataset.bryter === 'alkohol') { el('fAlkohol').value = el('fAlkohol').value ? '' : 'uten'; track('filter_ark', { filter: 'fAlkohol' }); render(); }
+    else if (b.dataset.bryter === 'iftar') { el('fIftar').value = el('fIftar').value ? '' : 'ja'; track('filter_ark', { filter: 'fIftar' }); render(); }
     else if (b.dataset.seg === 'strict') { if (trinnTomt(+b.dataset.v)) { trinnTomtBeskjed(); return; } strict = +b.dataset.v; applyStrict(); track('strenghet', { trinn: STRICT_STEPS[strict].label }); render(); }
     else if (b.dataset.seg) {
       el(b.dataset.seg).value = b.dataset.v;
@@ -1188,7 +1327,7 @@ function listekortHtml(s, i) {
   return '<article class="lkort" data-id="' + esc(s.id) + '">' + monogram(s, true) +
     '<div class="lkort-tekst">' +
       '<h3><button type="button" class="lkort-navn" data-detalj="' + esc(s.id) + '">' + esc(s.name) + '</button></h3>' +
-      '<p class="lkort-meta">' + metaTekst(s, ' · ') + '</p>' +
+      '<p class="lkort-meta">' + metaTekst(s, ' · ') + '</p>' + iftarMerke(s) +
     '</div>' + hjerte(s) + '</article>';
 }
 function tegnListe() {
@@ -1256,7 +1395,7 @@ function tegnValgt() {
     '<article class="vkort" aria-labelledby="valgtNavn">' + monogram(s) +
       '<div class="lkort-tekst">' +
         '<h3 id="valgtNavn">' + esc(s.name) + '</h3>' +
-        '<p class="lkort-meta">' + metaTekst(s) + '</p>' +
+        '<p class="lkort-meta">' + metaTekst(s) + '</p>' + iftarMerke(s) +
       '</div>' +
       '<p class="vkort-status">' + skjold(s, true) + '<span class="skille" aria-hidden="true"></span>' + tiderLenke(s, 'Se åpningstider') + '</p>' +
       '<div class="vkort-knapper">' +
@@ -1335,6 +1474,18 @@ function stempel(hvor, status) {
       ? '<text x="50" y="62.5" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="35" fill="currentColor">' + (delvis ? '!' : '?') + '</text>'
       : '<text x="50" y="57.5" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="24" fill="currentColor" direction="rtl">حلال</text>') + '</svg>';
 }
+// Ramadan: teksten stedet har skrevet i eierskjemaet, høyst rundt 80 tegn per linje
+function ramadanBoks(s) {
+  if (!erRamadan() || !s.ramadan) return '';
+  const iftar = harIftar(s) ? (ramadanFelt(s, 'tekst') || T('Har iftar-tilbud')) : '';
+  const tider = ramadanFelt(s, 'apningstider');
+  if (!iftar && !tider) return '';
+  return '<section class="d-ramadan" aria-labelledby="dRamadanTittel">' +
+    '<h3 id="dRamadanTittel">' + IKON.maane + T('Ramadan') + '</h3><dl>' +
+    (iftar ? '<div><dt>' + T('Iftar') + '</dt><dd>' + esc(iftar) + '</dd></div>' : '') +
+    (tider ? '<div><dt>' + T('Åpningstider i Ramadan') + '</dt><dd>' + esc(tider) + '</dd></div>' : '') +
+    '</dl><p class="d-ramadan-kilde">' + T('Fra stedet') + '</p></section>';
+}
 function detaljHtml(s) {
   const tel = s.phone ? String(s.phone).replace(/\s+/g, '') : '';
   const site = safeUrl(s.website);
@@ -1404,6 +1555,7 @@ function detaljHtml(s) {
         '<p class="d-forbehold">' + T('Halalkartet sertifiserer ikke selv.') + '</p>' +
         '<div class="d-om-fot"><span class="d-naar">' + naar + '</span><button type="button" class="d-lenke" data-faq>' + T('Hva betyr statusene?') + '</button></div>' +
       '</section>' +
+      ramadanBoks(s) +
       '<dl class="d-info">' + rader.join('') + '</dl>' +
       '<div class="d-kartboks"><div class="d-kart" id="detaljKart"></div>' +
         kartLenker(s) + '</div>' +
@@ -1688,7 +1840,7 @@ function foelgFilter() {
 }
 
 // Aktive filtre
-const FILTERFELT = ['fBydel', 'fCuisine', 'fPrice', 'fAlkohol'];
+const FILTERFELT = ['fBydel', 'fCuisine', 'fPrice', 'fAlkohol', 'fIftar'];
 
 
 // Kjeder
@@ -1803,7 +1955,8 @@ const INFOLENKER = {
   'personvern': ['personvern'], 'vilkar': ['vilkar'], 'faq': ['faq'], 'om': ['om'], 'kontakt': ['kontakt'], 'tips': ['tips'],
   'privacy': ['personvern', 'en'], 'terms': ['vilkar', 'en'], 'about': ['om', 'en'], 'contact': ['kontakt', 'en'],
   'personvern-app': ['personvern', '', true], 'privacy-app': ['personvern', 'en', true],
-  'eier': ['eier'], 'erdueier': ['eier'], 'owner': ['eier', 'en']
+  'eier': ['eier'], 'erdueier': ['eier'], 'owner': ['eier', 'en'],
+  'ramadan': ['ramadan'], 'ramadan-skjema': ['ramadan']
 };
 // Eiersiden står ikke i menyene. Eiere får lenken halalkartet.no/#erdueier på e-post, og #eier/gazakjokken
 // (eller #erdueier/gazakjokken) åpner den med stedet valgt. I appen finnes ikke eiersiden.
@@ -1819,6 +1972,8 @@ function applyHash() {
   if (side) {
     if (side[1] === 'en' && sprak !== 'en') byttSprak();
     if (side[0] === 'eier') { if (APP) return false; apneEier(id.split('/')[1] || ''); return true; }
+    // Ramadan-skjemaet er for eiere og finnes bare på nettsiden, som eiersiden
+    if (side[0] === 'ramadan') { if (APP || !ramadanSkjemaApent()) return false; apneRamadan(id.split('/')[1] || ''); return true; }
     openInfo(side[0], side[2] === true);
     return true;
   }
@@ -2034,6 +2189,7 @@ function openInfo(section, appTekst) {
   track('apnet_side', { side: section });
   if (!el('tipsOk').hidden) nyttTips();
   if (!el('eierOk').hidden) nyEier();
+  if (!el('ramadanOk').hidden) nyRamadan();
   el('kontaktOk').hidden = true;
   el('infoScrim').classList.add('open');
   showInfo(section);
@@ -2063,6 +2219,7 @@ function showInfo(section) {
   }
   if (section === 'stott') tegnStott();
   if (section === 'eier') tegnEier();
+  if (section === 'ramadan') tegnRamadanSteder();
   if (section === 'utvalgte') tegnUtvalgte();
   document.querySelectorAll('.info-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === section));
   document.querySelectorAll('.info-section').forEach(x => x.classList.toggle('active', x.dataset.section === section));
@@ -2360,6 +2517,40 @@ function wireEierForm() {
   });
 }
 
+// Ramadan-skjemaet (halalkartet.no/#ramadan). Eiere får lenken på e-post, og #ramadan/gazakjokken fyller inn stedet.
+// Stedet er et vanlig tekstfelt med stedene på kartet som forslag, så et nytt sted kan også skrives inn.
+function tegnRamadanSteder() {
+  const liste = el('ramadanSteder');
+  if (!liste || liste.children.length) return;
+  liste.innerHTML = HALAL_SPOTS.slice().sort(function (x, y) { return x.name.localeCompare(y.name, 'nb'); })
+    .map(function (s) { return '<option value="' + esc(stedTekst(s)) + '"></option>'; }).join('');
+}
+function apneRamadan(id) {
+  if (APP || !ramadanSkjemaApent()) return;
+  openInfo('ramadan');
+  const s = id ? byId(id) : null;
+  if (s && el('ramadanForm').sted && !el('ramadanForm').sted.value) el('ramadanForm').sted.value = stedTekst(s);
+}
+function nyRamadan() {
+  el('ramadanOk').hidden = true;
+  el('ramadanForm').hidden = false;
+  el('ramadanSend').hidden = false;
+}
+function wireRamadanForm() {
+  const f = el('ramadanForm');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    sendSkjema(f, el('ramadanSend'), function () {
+      track('ramadan_sendt');
+      f.hidden = true;
+      el('ramadanSend').hidden = true;
+      el('ramadanOk').hidden = false;
+      el('ramadanOk').focus();
+    });
+  });
+}
+
 // Tipsskjema
 function wireTipsForm() {
   const f = el('tipsForm');
@@ -2440,7 +2631,8 @@ function tegnPcFilter() {
   const utenAlkohol = el('fAlkohol').value === 'uten';
   const status =
     '<button type="button" class="pc-valgknapp' + (trinnTomt(0) ? ' venter' : '') + '" data-pc="verifisert" aria-pressed="' + (strict === 0) + '"' + (trinnTomt(0) ? ' aria-disabled="true"' : '') + '>' + (trinnTomt(0) ? IKON.klokke : '') + '<span>' + T('Kun verifisert') + '</span></button>' +
-    '<button type="button" class="pc-valgknapp" data-pc="alkohol" aria-pressed="' + utenAlkohol + '" aria-label="' + T('Uten kjent alkoholservering') + '"><span>' + T('Uten alkohol') + '</span></button>';
+    '<button type="button" class="pc-valgknapp" data-pc="alkohol" aria-pressed="' + utenAlkohol + '" aria-label="' + T('Uten kjent alkoholservering') + '"><span>' + T('Uten alkohol') + '</span></button>' +
+    (erRamadan() ? '<button type="button" class="pc-valgknapp pc-iftar" data-pc="iftar" aria-pressed="' + (el('fIftar').value === 'ja') + '" aria-label="' + T('Har iftar-tilbud i Ramadan') + '">' + IKON.maane + '<span>' + T('Ramadan') + '</span></button>' : '');
 
   const sort = el('fSort').value;
   const sorter = PC_SORT.map(function ([v, navn]) {
@@ -2490,7 +2682,7 @@ function tegnPcFilter() {
 function pcRad(s) {
   return '<button type="button" class="pc-rad" data-pcvelg="' + esc(s.id) + '">' +
     '<span class="pc-rad-tekst"><span class="pc-rad-navn">' + esc(s.name) + '</span>' +
-    '<span class="pc-rad-meta">' + esc(s.cuisines[0] ? T(s.cuisines[0]) : '') + ' · ' + '$'.repeat(s.price) + '</span></span></button>';
+    '<span class="pc-rad-meta">' + esc(s.cuisines[0] ? T(s.cuisines[0]) : '') + ' · ' + '$'.repeat(s.price) + '</span>' + iftarMerke(s) + '</span></button>';
 }
 
 function pcValgtKort(s) {
@@ -2502,7 +2694,7 @@ function pcValgtKort(s) {
     hjerte(s, 'pc-valgt-hjerte') + (verifisert ? stempel('kort') : '') +
     '<h3>' + esc(s.name) + '</h3>' +
     '<p class="pc-valgt-meta">' + meta.join(' · ') + '</p>' +
-    '<p class="pc-valgt-status">' + skjold(s, true) + '</p>' +
+    '<p class="pc-valgt-status">' + skjold(s, true) + '</p>' + iftarMerke(s) +
     '<dl class="pc-valgt-info"><div><dt>' + T('Adresse') + '</dt><dd>' + esc(gate) + '</dd></div>' +
       (tel ? '<div><dt>' + T('Telefon') + '</dt><dd><a href="tel:' + esc(tel) + '">' + esc(s.phone) + '</a></dd></div>' : '') +
       '<div><dt>' + T('Åpningstider') + '</dt><dd>' + tiderLenke(s, 'Se åpningstider', 'pc-tider') + '</dd></div></dl>' +
@@ -2664,6 +2856,11 @@ function wirePc() {
       render(); foelgFilter();
     } else if (b.dataset.pc === 'sprak') {
       byttSprak();
+    } else if (b.dataset.pc === 'iftar') {
+      if (!HALAL_SPOTS.some(harIftar) && !el('fIftar').value) { toast(T('Ingen steder har lagt inn iftar-tilbud ennå.'), null, 4000, IKON.maane); return; }
+      el('fIftar').value = el('fIftar').value ? '' : 'ja';
+      el('fIftar').dispatchEvent(new Event('change'));
+      render();
     } else if (b.dataset.pc === 'alkohol') {
       el('fAlkohol').value = el('fAlkohol').value ? '' : 'uten';
       el('fAlkohol').dispatchEvent(new Event('change'));

@@ -9,7 +9,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Halalkartet · Utforsk halal mat over hele Norge</title>
 <meta name="description" content="Halalkartet viser deg hvor du finner halal mat i hele Norge, og hvor sikker halalstatusen er. Gratis, uten konto og uten sporing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Halalkartet">
+<meta property="og:url" content="https://halalkartet.no/">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:title" content="Halalkartet · Utforsk halal mat over hele Norge">
+<meta property="og:description" content="Halalkartet viser deg hvor du finner halal mat i hele Norge, og hvor sikker halalstatusen er. Gratis, uten konto og uten sporing.">
+<meta property="og:image" content="https://halalkartet.no/delingsbilde.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Halalkartet. Finn halal mat nær deg.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6836842627">
 <script src="analytics.js?v=e49a0b9c"></script>
+<script src="last-ned-appen.js?v=1" defer></script>
 <script async src="https://plausible.io/js/pa-SpRIv4TL-gK_ZylO97Wna.js"></script>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -72,7 +85,7 @@ body { font-family: 'Manrope', system-ui, sans-serif; color: var(--ink); backgro
 
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 8px; }
 
-#map { position: absolute; inset: 0; background: #eae4d6; z-index: 1; }
+#map { position: absolute; inset: 0; background: #F7F4ED; z-index: 1; }
 
 .leaflet-control-zoom a { background: #fff !important; color: var(--emerald) !important; border: 0 !important; box-shadow: var(--shadow-sm); font-weight: 600; }
 .leaflet-control-zoom { border: 0 !important; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-sm); }
@@ -294,8 +307,8 @@ body { font-family: 'Manrope', system-ui, sans-serif; color: var(--ink); backgro
   .liste-tall b { font: 600 32px/1 'Cormorant Garamond', serif; color: var(--emerald); }
   body.fane-lagret .liste-tall { font: 600 40px 'Cormorant Garamond', serif; color: var(--emerald); }
   .liste-sorter { position: relative; display: inline-flex; align-items: center; }
-  .liste-sorter::after { content: ""; position: absolute; right: 6px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border-right: 2px solid var(--emerald); border-bottom: 2px solid var(--emerald); transform: rotate(45deg); pointer-events: none; }
-  .liste-sorter select { appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 24px 0 4px; border: 0; background: transparent; color: var(--emerald); font: 700 16px 'Manrope', sans-serif; cursor: pointer; }
+  .liste-sorter::after { content: ""; position: absolute; right: 1px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border-right: 2px solid var(--emerald); border-bottom: 2px solid var(--emerald); transform: rotate(45deg); pointer-events: none; }
+  .liste-sorter select { appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 19px 0 4px; border: 0; background: transparent; color: var(--emerald); font: 700 16px 'Manrope', sans-serif; cursor: pointer; }
   .liste-sorter select option { color: #1B2620; background: #fff; }
   .tom { margin-top: 16px; padding: 28px 20px; text-align: center; font-size: 15px; line-height: 1.5; color: var(--kort-dempet); background: var(--kort-bak); border: 1px solid var(--kort-strek); border-radius: 18px; }
   .tom b { display: block; margin-bottom: 4px; font-size: 17px; color: var(--kort-tekst); }
@@ -569,6 +582,10 @@ button, a, select, label, .hbrikke { touch-action: manipulation; -webkit-tap-hig
   .pc-skuff-liste .skuff-stott { color: var(--gull-tekst); }
   .pc-skuff-liste .skuff-stott::after { display: none; }
   .pc-skuff-liste .skuff-stott svg { flex: none; order: 1; width: 28px; height: 28px; margin-left: auto; color: var(--gold); }
+  /* fokusrammen i menyen står like langt fra teksten på begge sider og over og under */
+  .pc-skuff-liste button { position: relative; }
+  .pc-skuff .pc-skuff-liste button:focus-visible { outline: none; }
+  .pc-skuff-liste button:focus-visible::before { content: ""; position: absolute; inset: 8px -12px 8px -16px; border: 3px solid var(--gold); border-radius: 12px; pointer-events: none; }
   .pc-stott { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); }
 
   .info-scrim { z-index: 2100; align-items: flex-start; padding: 70px 20px 30px; background: rgba(36,56,46,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -1028,6 +1045,49 @@ html:not(.i-app) #faneNaer { display: none !important; }
   .mer.apen .mer-liste li:nth-child(12) button::after { animation-delay: 695ms; }
 }
 
+/* ===== Last ned appen (5. desember 2026). Bare på nettsiden. ===== */
+/* Raden i Mer og punktet i PC-menyen er vanlige rader med samme høyde og pil som de andre. */
+.info-section[data-section="app"] .app-ingress { font-size: 16px; line-height: 1.55; }
+.app-merker { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 6px; }
+.app-merker [hidden] { display: none; }
+.app-knapp { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 20px;
+  border-radius: 12px; background: var(--emerald); color: var(--ivory) !important; font: 700 15.5px 'Manrope', sans-serif; text-decoration: none !important; }
+.app-knapp svg { color: var(--gold); }
+.app-knapp:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.app-merknad { margin: 10px 0 0; font-size: 13.5px; color: var(--kort-dempet); }
+/* Foten i menyen på PC */
+.pc-skuff-fot { flex: none; padding: 12px 40px 20px; border-top: 1px solid var(--kort-strek); }
+.skuff-app { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 12px; width: 100%; min-height: 56px; padding: 0 4px 0 0;
+  border: 0; background: none; color: var(--emerald); font: 700 17px/1.2 'Manrope', sans-serif; text-align: left; cursor: pointer; }
+.skuff-app svg { color: var(--gull-tekst); }
+.skuff-app small { font: 600 13px 'Manrope', sans-serif; color: var(--kort-dempet); }
+.skuff-app:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.skuff-app:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+/* QR-koden er bare på PC, der man ikke kan laste ned appen på maskinen man sitter ved */
+.app-qr-boks { display: none; }
+@media (min-width: 721px) {
+  .app-merker { margin-top: 22px; }
+  .app-qr-boks { display: flex; align-items: center; gap: 18px; margin-top: 26px; padding: 16px; border: 1px solid var(--kort-strek); border-radius: 14px; background: #FFFDF8; }
+  .app-qr-boks .app-qr { flex: none; width: 116px; height: 116px; }
+  .app-qr-boks p { margin: 0; max-width: 26em; font-size: 14.5px; line-height: 1.5; color: var(--kort-tekst); }
+}
+/* Stripa nederst på mobil: over arket, med Nær meg flyttet opp så lenge den står */
+.appstripe { display: none; }
+@media (max-width: 720px) {
+  .appstripe:not([hidden]) { position: fixed; z-index: 1000; left: 12px; right: 12px; bottom: calc(var(--bunn-topp, 180px) + 12px);
+    display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 6px 10px 12px; box-sizing: border-box;
+    border: 1px solid var(--kort-strek); border-radius: 16px; background: var(--kort-bak); box-shadow: 0 8px 24px rgba(9,28,20,.18); }
+  .appstripe img { flex: none; width: 40px; height: 40px; border-radius: 10px; }
+  .appstripe p { flex: 1; min-width: 0; margin: 0; font: 500 14px/1.3 'Manrope', sans-serif; color: var(--kort-tekst); }
+  .appstripe p b { font-weight: 800; }
+  .appstripe-hent { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 22px;
+    background: var(--emerald); color: var(--ivory); font: 700 14px 'Manrope', sans-serif; text-decoration: none; white-space: nowrap; }
+  .appstripe-lukk { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: none; color: var(--kort-dempet); cursor: pointer; }
+  .appstripe a:focus-visible, .appstripe-lukk:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .med-appstripe .nearme { bottom: calc(var(--bunn-topp, 180px) + 26px + 76px); }
+}
+@media (max-width: 340px) { .appstripe p { font-size: 13px; } .appstripe-hent { padding: 0 11px; } }
+
 /* Linja nederst: «Vis liste» i samme størrelse som «Utforsk andre steder», og teksten til venstre på én linje */
 @media (max-width: 720px) {
   .i-app .bunn-liste { min-height: 40px; margin-right: -8px; gap: 3px; font-size: 14px; }
@@ -1161,6 +1221,115 @@ html:not(.i-app) #faneNaer { display: none !important; }
 .kf-fil-boks.valgt { border-style: solid; border-color: var(--emerald); }
 .kf-fil-fjern { min-height: 44px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--emerald); font: 700 14px 'Manrope', sans-serif; text-decoration: underline; cursor: pointer; }
 .eier-personvern { margin-top: 12px; font-size: 13px; color: var(--ink-soft); }
+
+/* ===== Infosidene, 28. november 2026: Om oss, Ofte stilte spørsmål, Personvern og Vilkår =====
+   Overskriftene ser like ut på alle fire sidene: Cormorant i gull med en kort strek over, som gruppene i FAQ.
+   «Sist oppdatert» står rett under tittelen. På PC står overskriftene i en egen spalte til venstre,
+   så tekstlinjene blir korte nok til å lese og overskriftene er lette å skumme. */
+.tekstside { --tekst-strek: #8C7A4E; }  /* 3,4:1 mot kortet */
+.tekstside > [data-sprak]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.tekstside > [data-sprak] > * { grid-column: 1 / -1; min-width: 0; }
+.info-section.tekstside > [data-sprak] > h2 { margin: 0 0 16px; }
+.info-section.tekstside > [data-sprak]:has(> .muted) > h2 { margin-bottom: 4px; }
+/* Sist oppdatert: rett under tittelen, lite og dempet */
+.info-section.tekstside > [data-sprak] > .muted { grid-row: 2; margin: 0 0 18px; font-size: 13px; line-height: 1.4; color: var(--kort-dempet); }
+/* Innledningen før første overskrift litt større */
+.info-section.tekstside > [data-sprak] > p:not(h3 ~ p) { font-size: 16.5px; line-height: 1.55; color: var(--kort-tekst); }
+.info-section.tekstside > [data-sprak] > p { margin: 0 0 12px; }
+/* Overskriftene */
+.info-section.tekstside > [data-sprak] > h3 { margin: 26px 0 8px; padding: 0; border: 0; font: 600 24px/1.15 'Cormorant Garamond', serif; letter-spacing: 0; color: var(--gull-tekst); }
+.info-section.tekstside > [data-sprak] > h3::after { content: ""; display: block; width: 28px; height: 2px; margin-top: 10px; border-radius: 1px; background: var(--tekst-strek); }
+.info-section.tekstside > [data-sprak] > h2 + h3 { margin-top: 6px; }
+.info-section.tekstside > [data-sprak] > .faq + h3 { margin-top: 30px; }
+/* Personvern: avsnittene som begynner med et uthevet ord, står hver for seg med en strek til venstre */
+.tekstside p:has(> b:first-child):not(.faq-svar p) { padding-left: 14px; border-left: 2px solid var(--tekst-strek); }
+.tekstside[data-section="personvern"] p > b:first-child { display: block; margin-bottom: 2px; color: var(--kort-tekst); }
+.tekstside[data-section="personvern"] p:has(> b:first-child) { margin-bottom: 16px; }
+.tekstside .faq-punkter li { border-left-color: var(--tekst-strek); }
+/* Statusene i Om oss ser ut som i FAQ */
+.info-section .om-farger { margin: 4px 0 14px; gap: 12px; }
+.info-section .om-farger li { font-size: 15px; line-height: 1.55; color: var(--kort-tekst); }
+.info-section .om-farger b { display: inline; }
+/* Lenkene */
+.tekstside a { text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.tekstside a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { .faq summary::after { transition: none; } }
+
+@media (min-width: 721px) {
+  .tekstside > [data-sprak]:not([hidden]) { grid-template-columns: 172px minmax(0, 1fr); column-gap: 30px; }
+  .tekstside > [data-sprak] > * { grid-column: 2; }
+  .tekstside > [data-sprak] > h2, .tekstside > [data-sprak] > .muted, .tekstside > [data-sprak] > p:not(h3 ~ p) { grid-column: 1 / -1; }
+  .info-section.tekstside > [data-sprak] > p:not(h3 ~ p) { max-width: 36em; font-size: 17.5px; }
+  .info-section.tekstside > [data-sprak] > h3 { grid-column: 1; margin-top: 30px; font-size: 23px; }
+  .info-section.tekstside > [data-sprak] > h2 + h3 { margin-top: 8px; }
+  .info-section.tekstside > [data-sprak] > .faq + h3 { margin-top: 30px; }
+  /* overskriften og første avsnitt står på samme linje */
+  .tekstside > [data-sprak] > h3, .tekstside > [data-sprak] > h3 + *, .tekstside > [data-sprak] > h3 + .kun-nett + .kun-app { align-self: baseline; }
+  /* lista med statusene har ikoner først, så den plasseres for hånd på linje med overskriften */
+  .tekstside > [data-sprak] > h3 + .om-farger { align-self: start; margin-top: 33px; }
+  .info-section.tekstside > [data-sprak] > .faq + h3 { margin-top: 48px; }
+}
+
+/* ===== Ramadan (5. desember 2026) =====
+   Merket «Ramadan» med halvmånen er sort, med en gullstrek under i stedet for ramme. Ingen skjold, ingen hake og ikke grønt, så merket ikke ligner en halalstatus. */
+.maane { flex: none; }
+.iftar-merke { display: inline-flex; align-items: center; gap: 5px; height: auto; margin-top: 6px; padding: 0 1px 3px; box-sizing: border-box;
+  border: 0; border-bottom: 2px solid var(--gold); border-radius: 0; background: none; color: #1A1A1A; font: 700 12px/1 'Manrope', sans-serif; letter-spacing: .02em; white-space: nowrap; }
+.iftar-merke .maane { width: 12px; height: 12px; color: #1A1A1A; }
+.pc-rad-tekst .iftar-merke { align-self: flex-start; margin-top: 5px; }
+.pc-valgt .iftar-merke { margin: 0 0 12px; color: var(--ivory); }
+.pc-valgt .iftar-merke .maane { color: var(--ivory); }
+/* hurtigbrikken og knappen på PC */
+.hbrikke[data-hurtig="iftar"] .maane { color: var(--gold); }
+.pc-iftar { display: inline-flex; align-items: center; gap: 6px; }
+.pc-iftar .maane { color: var(--gull-tekst); }
+/* filterarket */
+.fa-ramadan h3 { display: flex; align-items: center; gap: 7px; }
+.fa-ramadan h3 .maane { color: var(--gull-tekst); }
+/* stedssiden */
+.d-ramadan { margin: 0 0 18px; padding: 16px 18px 14px; border: 1px solid #D9C69B; border-radius: 16px; background: #FBF5E7; }
+.d-ramadan h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font: 700 21px/1.1 'Cormorant Garamond', serif; color: var(--emerald); }
+.d-ramadan h3 .maane { width: 17px; height: 17px; color: #8A6A22; }
+.d-ramadan dl { margin: 0; }
+.d-ramadan dl div + div { margin-top: 10px; }
+.d-ramadan dt { margin: 0 0 2px; font: 800 11.5px/1.3 'Manrope', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #6B4F12; }
+.d-ramadan dd { margin: 0; font: 500 15.5px/1.45 'Manrope', sans-serif; color: var(--kort-tekst); overflow-wrap: anywhere; }
+.d-ramadan-kilde { margin: 12px 0 0; font: 500 12.5px/1.3 'Manrope', sans-serif; color: var(--kort-dempet); }
+/* eierskjemaet: de to spørsmålene står samlet i en egen ramme */
+.kf-ramadan { margin: 6px 0 16px; padding: 14px 14px 4px; border: 1px solid #D9C69B; border-radius: 14px; background: #FBF5E7; }
+.kf-ramadan > legend { display: flex; align-items: center; gap: 6px; padding: 0 6px; font: 700 14px 'Manrope', sans-serif; color: #6B4F12; }
+.kf-ramadan > legend svg { color: #8A6A22; }
+.kf-ramadan .kf-valg { margin-top: 0; }
+/* ===== Ramadan-skjemaet (halalkartet.no/#ramadan) ===== */
+.i-app .info-section[data-section="ramadan"] { display: none !important; }
+.info-section .ramadan-tittel { display: flex; align-items: flex-start; gap: 10px; }
+.info-section .ramadan-tittel .maane { flex: none; width: 24px; height: 24px; margin-top: .22em; color: var(--gull-tekst); }
+.ramadan-fordel { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 4px 0 8px; padding: 12px 14px; border: 1px solid #D9C69B; border-radius: 14px; background: #FBF5E7; font-size: 15px; line-height: 1.45; color: var(--kort-tekst); }
+.ramadan-fordel .iftar-merke { flex: none; height: auto; margin: 0; padding: 0 1px 4px; border: 0; border-bottom: 2px solid var(--gold); border-radius: 0; background: none; font-size: 14px; }
+.kf-gruppe { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+.kf-gruppe > legend { display: flex; align-items: center; gap: 7px; margin: 6px 0 12px; padding: 0; font: 600 23px/1.2 'Cormorant Garamond', serif; color: var(--emerald); }
+.kf-gruppe.kf-ramadan { padding: 8px 14px 4px; border: 1px solid #D9C69B; border-radius: 14px; background: #FBF5E7; }
+.kf-gruppe.kf-ramadan > legend { margin: 0; padding: 0 6px; font: 700 14px 'Manrope', sans-serif; color: #6B4F12; }
+/* lenken fra eierskjemaet */
+.eier-ramadan { display: flex; align-items: flex-start; gap: 10px; margin: 2px 0 18px; padding: 12px 14px; border: 1px solid #D9C69B; border-radius: 14px; background: #FBF5E7; font-size: 14.5px; line-height: 1.45; color: var(--kort-tekst); }
+.eier-ramadan .maane { flex: none; margin-top: 2px; color: #8A6A22; }
+.eier-ramadan a { font-weight: 700; color: var(--emerald); }
+/* lenken vises bare når bryteren i innstillinger.json har åpnet Ramadan-skjemaet (skjema eller på) */
+html:not(.ramadan-skjema) .eier-ramadan { display: none; }
+/* Tastatur: zoomknappene og kartet har egne skygger som skjulte fokusrammen */
+.leaflet-control-zoom a:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+#map:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+/* Høykontrastmodus fjerner skygger. Da vises fokus med en ramme i systemets egen farge. */
+@media (forced-colors: active) {
+  :focus-visible, .lkort-navn:focus-visible { outline: 3px solid Highlight !important; outline-offset: 2px !important; }
+  .leaflet-control-zoom a:focus-visible, #map:focus-visible { outline-offset: -3px !important; }
+}
+/* stedssiden på telefoner smalere enn 375 px: Veibeskrivelse på egen rad og Ring og Nett under,
+   som på de minste skjermene. Ellers stikker raden ut, og siden kan dras sideveis. */
+@media (max-width: 374px) {
+  .d-knapper.k3 { grid-template-columns: 1fr 1fr; }
+  .d-knapper.k3 .primar { grid-column: 1 / -1; }
+}
 </style>
   <link rel="icon" type="image/svg+xml" href="halal_kartet_logo.svg">
   <link rel="apple-touch-icon" href="hjemskjerm_logo.png">
@@ -1234,6 +1403,9 @@ html:not(.i-app) #faneNaer { display: none !important; }
     <li><button type="button" data-side="om" data-t>Om oss</button></li>
     <li><button type="button" data-side="kontakt" data-t>Kontakt oss</button></li>
   </ul>
+  <div class="pc-skuff-fot kun-nett">
+    <button type="button" data-side="app" class="skuff-app"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><span data-sprak="nb">Last ned appen</span><span data-sprak="en" hidden>Get the app</span></span></button>
+  </div>
 </nav>
 
 <button class="nearme" id="nearme" aria-label="Finn steder nær meg" data-ta="aria-label">
@@ -1268,6 +1440,10 @@ html:not(.i-app) #faneNaer { display: none !important; }
   <select id="fAlkohol" aria-label="Filtrer på alkoholservering">
     <option value="">Alkohol: alle steder</option>
     <option value="uten">Ingen kjent alkoholservering</option>
+  </select>
+  <select id="fIftar" aria-label="Filtrer på iftar-tilbud">
+    <option value="">Ramadan: alle steder</option>
+    <option value="ja">Har iftar-tilbud</option>
   </select>
   <select id="fSort" aria-label="Sorter listen">
     <option value="">Sorter etter</option>
@@ -1331,15 +1507,17 @@ html:not(.i-app) #faneNaer { display: none !important; }
           <p data-sprak="en" lang="en" hidden>Thank you for being part of this and keeping the map alive.</p>
         </div>
       </section>
-      <section class="info-section active" data-section="om">
+      <section class="info-section tekstside active" data-section="om">
         <div data-sprak="nb">
           <h2>Om oss</h2>
           <p>Halalkartet viser hvor du kan spise halal i Norge, og hvor sikker halalstatusen er på hvert sted.</p>
           <p>Vi er et lite prosjekt med en enkel tanke. Er du ute med venner og blir sulten, eller vil du prøve noe nytt, skal du raskt finne et sted å spise og vite hva du kan forvente.</p>
           <h3>Slik leser du kartet</h3>
-          <p><span class="info-badge" style="background:#2E7D4F"></span> <b>Grønn:</b> maten er bekreftet halal.<br>
-             <span class="info-badge" style="background:#D9600F"></span> <b>Oransje:</b> deler av menyen er ikke halal. Kortet for stedet sier hva.<br>
-             <span class="info-badge" style="background:#636B67"></span> <b>Grå:</b> vi har ikke bekreftet statusen ennå. Det betyr ikke at stedet ikke er halal, bare at du bør sjekke selv.</p>
+          <ul class="faq-farger om-farger">
+            <li><span class="skjold" data-s="verifisert" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M12.00 0.60L14.38 3.11L17.70 2.13L18.51 5.49L21.87 6.30L20.89 9.62L23.40 12.00L20.89 14.38L21.87 17.70L18.51 18.51L17.70 21.87L14.38 20.89L12.00 23.40L9.62 20.89L6.30 21.87L5.49 18.51L2.13 17.70L3.11 14.38L0.60 12.00L3.11 9.62L2.13 6.30L5.49 5.49L6.30 2.13L9.62 3.11Z"/><path d="M7.7 12.5l2.9 2.7 5.7-6.4" fill="none" stroke="#C8A253" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Grønn:</b> maten er bekreftet halal.</span></li>
+            <li><span class="skjold" data-s="delvis" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg><span class="skjold-tegn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M12 5v8.5"/><circle cx="12" cy="19" r=".5"/></svg></span></span><span><b>Oransje:</b> deler av menyen er ikke halal. Kortet for stedet sier hva.</span></li>
+            <li><span class="skjold" data-s="uavklart" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg><span class="skjold-tegn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.8a3.5 3.5 0 016.8 1.1c0 2.3-3.4 2.9-3.4 5.1"/><circle cx="12" cy="19.2" r=".6" fill="currentColor"/></svg></span></span><span><b>Grå:</b> vi har ikke bekreftet statusen ennå. Det betyr ikke at stedet ikke er halal, bare at du bør sjekke selv.</span></li>
+          </ul>
           <p>Pinnene har også tegn: حلال, utropstegn og spørsmålstegn. Da ser du forskjell selv om du ikke skiller fargene.</p>
           <h3>Slik sjekker vi stedene</h3>
           <p>Vi ser etter et synlig sertifikat, spør personalet og ser om stedet er godt kjent for å være halal. Når vi har sjekket et sted, står kilden og datoen på stedet. Halalkartet sertifiserer ikke selv, så er du i tvil, spør stedet.</p>
@@ -1353,9 +1531,11 @@ html:not(.i-app) #faneNaer { display: none !important; }
           <p>Halalkartet shows where you can eat halal in Norway, and how certain the halal status is at each place.</p>
           <p>We are a small project with a simple idea. If you are out with friends and get hungry, or want to try something new, you should quickly find a place to eat and know what to expect.</p>
           <h3>How to read the map</h3>
-          <p><span class="info-badge" style="background:#2E7D4F"></span> <b>Green:</b> the food is confirmed halal.<br>
-             <span class="info-badge" style="background:#D9600F"></span> <b>Orange:</b> parts of the menu are not halal. The card for the place says which.<br>
-             <span class="info-badge" style="background:#636B67"></span> <b>Grey:</b> we have not confirmed the status yet. It does not mean the place is not halal, only that you should check for yourself.</p>
+          <ul class="faq-farger om-farger">
+            <li><span class="skjold" data-s="verifisert" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M12.00 0.60L14.38 3.11L17.70 2.13L18.51 5.49L21.87 6.30L20.89 9.62L23.40 12.00L20.89 14.38L21.87 17.70L18.51 18.51L17.70 21.87L14.38 20.89L12.00 23.40L9.62 20.89L6.30 21.87L5.49 18.51L2.13 17.70L3.11 14.38L0.60 12.00L3.11 9.62L2.13 6.30L5.49 5.49L6.30 2.13L9.62 3.11Z"/><path d="M7.7 12.5l2.9 2.7 5.7-6.4" fill="none" stroke="#C8A253" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Green:</b> the food is confirmed halal.</span></li>
+            <li><span class="skjold" data-s="delvis" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg><span class="skjold-tegn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M12 5v8.5"/><circle cx="12" cy="19" r=".5"/></svg></span></span><span><b>Orange:</b> parts of the menu are not halal. The card for the place says which.</span></li>
+            <li><span class="skjold" data-s="uavklart" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg><span class="skjold-tegn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 8.8a3.5 3.5 0 016.8 1.1c0 2.3-3.4 2.9-3.4 5.1"/><circle cx="12" cy="19.2" r=".6" fill="currentColor"/></svg></span></span><span><b>Grey:</b> we have not confirmed the status yet. It does not mean the place is not halal, only that you should check for yourself.</span></li>
+          </ul>
           <p>The pins also have symbols: حلال, an exclamation mark and a question mark. That way you can tell them apart even if you cannot tell the colours apart.</p>
           <h3>How we check places</h3>
           <p>We look for a visible certificate, ask the staff and see whether the place is well known for being halal. When we have checked a place, the source and the date are shown on it. Halalkartet does not certify places itself, so if in doubt, ask the place.</p>
@@ -1466,6 +1646,7 @@ html:not(.i-app) #faneNaer { display: none !important; }
             <label><input type="radio" name="alkohol" value="Nei" required> <span data-t>Nei</span></label>
             <label><input type="radio" name="alkohol" value="Ja"> <span data-t>Ja</span></label>
           </fieldset>
+          <p class="eier-ramadan"><svg class="maane" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 13.6A8.6 8.6 0 1 1 10.4 3.5a6.7 6.7 0 0 0 10.1 10.1z"/></svg><span><span data-t>Har dere Ramadan-kampanjer eller egne åpningstider i Ramadan?</span> <a href="#ramadan" data-t>Fyll ut Ramadan-skjemaet</a></span></p>
           <label class="kf-field"><span data-t>Lenke til logoen</span> <span class="kf-opt" data-t>frivillig</span>
             <input type="url" name="logo" inputmode="url" placeholder="https://" autocomplete="off">
             <small class="kf-hjelp kun-nett" data-t>Lim inn en lenke her, last opp fila under, eller svar på e-posten fra oss med logoen som vedlegg. Helst kvadratisk, PNG eller SVG. Vi bruker bare logoer stedet har sendt oss selv.</small>
@@ -1489,6 +1670,105 @@ html:not(.i-app) #faneNaer { display: none !important; }
         <p class="kf-err" id="eierOkLogo" hidden data-t>Logoen kom ikke med. Svar på e-posten fra oss med logoen som vedlegg.</p>
         <p class="eier-personvern" data-t>Vi bruker opplysningene bare til å oppdatere stedet og til å kontakte deg om det.</p>
       </section>
+      <section class="info-section ramadan-side" data-section="ramadan">
+        <h2 class="ramadan-tittel"><svg class="maane" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 13.6A8.6 8.6 0 1 1 10.4 3.5a6.7 6.7 0 0 0 10.1 10.1z"/></svg><span data-t>Ramadan på Halalkartet</span></h2>
+        <p data-t>Har dere Ramadan-kampanjer, buffet eller egne åpningstider i Ramadan? Fyll ut skjemaet, så vises det på restauranten i Halalkartet.</p>
+        <p class="ramadan-fordel"><span class="iftar-merke"><svg class="maane" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 13.6A8.6 8.6 0 1 1 10.4 3.5a6.7 6.7 0 0 0 10.1 10.1z"/></svg><span data-t>Ramadan</span></span><span data-t>Har dere kampanje eller buffet, får restauranten Ramadan-merket på kartet, så flere finner dere.</span></p>
+        <form name="ramadan" method="POST" id="ramadanForm" class="kf" aria-label="Ramadan-skjemaet" data-ta="aria-label">
+          <input type="hidden" name="form-name" value="ramadan">
+          <input type="hidden" name="_subject" value="Ramadan-skjema fra et sted">
+          <p class="kf-hp"><label>La dette feltet stå tomt <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+          <fieldset class="kf-gruppe">
+            <legend data-t>Fyll ut skjemaet</legend>
+            <label class="kf-field"><span data-t>Stedet</span> <span class="kf-req" data-t>påkrevd</span>
+              <input type="text" name="sted" required autocomplete="off" list="ramadanSteder" placeholder="Skriv navnet på stedet" data-ta="placeholder">
+              <datalist id="ramadanSteder"></datalist>
+            </label>
+            <label class="kf-field"><span data-t>Navnet ditt</span> <span class="kf-req" data-t>påkrevd</span>
+              <input type="text" name="navn" required autocomplete="name">
+            </label>
+            <label class="kf-field"><span data-t>Rollen din</span> <span class="kf-req" data-t>påkrevd</span>
+              <select name="rolle" class="kf-select" required>
+                <option value="" data-t>Velg en</option>
+                <option value="Eier" data-t>Eier</option>
+                <option value="Daglig leder" data-t>Daglig leder</option>
+                <option value="Ansatt" data-t>Ansatt</option>
+                <option value="Annet" data-t>Annet</option>
+              </select>
+            </label>
+            <label class="kf-field"><span data-t>E-post</span> <span class="kf-req" data-t>påkrevd</span>
+              <input type="email" name="kontakt" required autocomplete="email">
+            </label>
+            <label class="kf-field"><span data-t>Telefon</span> <span class="kf-opt" data-t>frivillig</span>
+              <input type="tel" name="telefon" autocomplete="tel" inputmode="tel">
+              <small class="kf-hjelp" data-t>Du trenger ikke ta med +47.</small>
+            </label>
+          </fieldset>
+          <fieldset class="kf-gruppe kf-ramadan">
+            <legend><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span data-t>Kampanje</span></legend>
+            <fieldset class="kf-valg">
+              <legend><span data-t>Har dere Ramadan-kampanjer eller buffet?</span> <span class="kf-req" data-t>påkrevd</span></legend>
+              <label><input type="radio" name="kampanje" value="Ja" required> <span data-t>Ja</span></label>
+              <label><input type="radio" name="kampanje" value="Nei"> <span data-t>Nei</span></label>
+              <label><input type="radio" name="kampanje" value="Vet ikke ennå"> <span data-t>Vet ikke ennå</span></label>
+            </fieldset>
+            <label class="kf-field"><span data-t>Fortell kort om kampanjen</span> <span class="kf-opt" data-t>frivillig</span>
+              <input type="text" name="kampanje_tekst" maxlength="80" autocomplete="off" placeholder="F.eks. Ramadan-buffet 349 kr" data-ta="placeholder">
+              <small class="kf-hjelp" data-t>Høyst 80 tegn. Teksten vises på stedssiden.</small>
+            </label>
+            <fieldset class="kf-valg">
+              <legend><span data-t>Må man bestille bord?</span> <span class="kf-opt" data-t>frivillig</span></legend>
+              <label><input type="radio" name="bordbestilling" value="Ja"> <span data-t>Ja</span></label>
+              <label><input type="radio" name="bordbestilling" value="Nei"> <span data-t>Nei</span></label>
+              <label><input type="radio" name="bordbestilling" value="Anbefales"> <span data-t>Anbefales</span></label>
+            </fieldset>
+          </fieldset>
+          <fieldset class="kf-gruppe kf-ramadan">
+            <legend><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t>Åpningstider</span></legend>
+            <label class="kf-field"><span data-t>Har dere andre åpningstider i Ramadan?</span> <span class="kf-opt" data-t>frivillig</span>
+              <input type="text" name="apningstider" maxlength="80" autocomplete="off" placeholder="F.eks. åpent til kl. 02" data-ta="placeholder">
+              <small class="kf-hjelp" data-t>Høyst 80 tegn. Teksten vises på stedssiden.</small>
+            </label>
+            <fieldset class="kf-valg">
+              <legend><span data-t>Serverer dere suhur, maten før soloppgang?</span> <span class="kf-opt" data-t>frivillig</span></legend>
+              <label><input type="radio" name="suhur" value="Ja"> <span data-t>Ja</span></label>
+              <label><input type="radio" name="suhur" value="Nei"> <span data-t>Nei</span></label>
+            </fieldset>
+          </fieldset>
+          <label class="kf-field"><span data-t>Noe mer vi bør vite?</span> <span class="kf-opt" data-t>frivillig</span>
+            <textarea name="annet" rows="2"></textarea>
+          </label>
+          <label class="kf-samtykke"><input type="checkbox" name="samtykke" value="Ja" required> <span data-t>Jeg bekrefter at opplysningene stemmer, og at Halalkartet kan vise dem på stedssiden i Ramadan.</span></label>
+        </form>
+        <button type="submit" form="ramadanForm" class="kf-send eier-send" id="ramadanSend" data-t>Send Ramadan-skjemaet</button>
+        <p class="kf-ok" id="ramadanOk" tabindex="-1" hidden data-t>Takk! Vi legger inn opplysningene og viser dem på kartet i Ramadan. Er noe uklart, tar vi kontakt.</p>
+        <p class="eier-personvern" data-t>Vi bruker opplysningene bare til å vise Ramadan-tilbudet på stedet og til å kontakte deg om det.</p>
+      </section>
+      <section class="info-section kun-nett" data-section="app">
+        <div data-sprak="nb">
+          <h2>Last ned appen</h2>
+          <p class="app-ingress">Halalkartet er tilgjengelig som app for iPhone. Appen er gratis og gir en mer praktisk og bedre brukeropplevelse enn nettsiden.</p>
+          <div class="app-merker">
+            <!-- Apples merke «Last ned fra App Store» kan settes inn her, se LES-MEG-del-3 -->
+            <a class="app-knapp" href="https://apps.apple.com/no/app/id6836842627" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span>Last ned fra App Store</span></a>
+            <!-- Google Play: fjern hidden og sett inn lenken når Android-appen er ute -->
+            <a class="app-knapp" href="#" target="_blank" rel="noopener" data-plattform="android" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>Last ned fra Google Play</span></a>
+          </div>
+          <p class="app-merknad" data-plattform="android-snart">*Appen for Android kommer senere.*</p>
+          <div class="app-qr-boks"><svg class="app-qr" viewBox="0 0 35 35" shape-rendering="crispEdges" aria-hidden="true"><rect width="35" height="35" fill="#FFFFFF"/><path d="M3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM31 3h1v1h-1zM3 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM25 4h1v1h-1zM31 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM29 5h1v1h-1zM31 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM31 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM22 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM31 7h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM31 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM31 12h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM31 14h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM18 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM3 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM27 18h1v1h-1zM30 18h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM26 22h1v1h-1zM29 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM23 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM3 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM23 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM3 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM14 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM3 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM3 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM26 29h1v1h-1zM29 29h1v1h-1zM31 29h1v1h-1zM3 30h1v1h-1zM9 30h1v1h-1zM13 30h1v1h-1zM16 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM3 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM7 31h1v1h-1zM8 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM26 31h1v1h-1zM30 31h1v1h-1z" fill="#0E3D2C"/></svg><p>Skann koden med kameraet på iPhonen, så åpnes appen i App Store.</p></div>
+        </div>
+        <div data-sprak="en" hidden>
+          <h2>Get the app</h2>
+          <p class="app-ingress">Halalkartet is available as an app for iPhone. The app is free and offers a more practical and better experience than the website.</p>
+          <div class="app-merker">
+            <a class="app-knapp" href="https://apps.apple.com/no/app/id6836842627" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span>Download on the App Store</span></a>
+            <a class="app-knapp" href="#" target="_blank" rel="noopener" data-plattform="android" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>Get it on Google Play</span></a>
+          </div>
+          <p class="app-merknad" data-plattform="android-snart">*The Android app is coming later.*</p>
+          <div class="app-qr-boks"><svg class="app-qr" viewBox="0 0 35 35" shape-rendering="crispEdges" aria-hidden="true"><rect width="35" height="35" fill="#FFFFFF"/><path d="M3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM31 3h1v1h-1zM3 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM25 4h1v1h-1zM31 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM29 5h1v1h-1zM31 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM31 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM22 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM31 7h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM31 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM31 12h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM31 14h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM18 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM3 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM27 18h1v1h-1zM30 18h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM26 22h1v1h-1zM29 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM23 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM3 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM23 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM3 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM14 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM3 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM3 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM26 29h1v1h-1zM29 29h1v1h-1zM31 29h1v1h-1zM3 30h1v1h-1zM9 30h1v1h-1zM13 30h1v1h-1zM16 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM3 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM7 31h1v1h-1zM8 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM13 31h1v1h-1zM18 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM26 31h1v1h-1zM30 31h1v1h-1z" fill="#0E3D2C"/></svg><p>Scan the code with your iPhone camera to open the app in the App Store.</p></div>
+        </div>
+      </section>
+
       <section class="info-section" data-section="kontakt">
         <h2 id="kontaktTittel">Kontakt oss</h2>
         <p id="kontaktIntro">Har du et tips om et sted, funnet en feil, eller vil du bare si hva du synes, så hører vi gjerne fra deg. Fyll ut skjemaet under.</p>
@@ -1515,7 +1795,7 @@ html:not(.i-app) #faneNaer { display: none !important; }
         </form>
         <p class="kf-ok" id="kontaktOk" hidden data-t>Takk for at du sier fra. Meldingen din er sendt, og vi svarer så snart vi kan.</p>
       </section>
-      <section class="info-section" data-section="personvern">
+      <section class="info-section tekstside" data-section="personvern">
         <div data-sprak="nb">
           <h2>Personvern</h2>
           <h3>Hvem som har ansvaret</h3>
@@ -1559,7 +1839,7 @@ html:not(.i-app) #faneNaer { display: none !important; }
           <p class="muted">Last updated November 2026.</p>
         </div>
       </section>
-      <section class="info-section" data-section="vilkar">
+      <section class="info-section tekstside" data-section="vilkar">
         <div data-sprak="nb">
           <h2>Vilkår for bruk</h2>
           <p>Disse vilkårene gjelder når du bruker Halalkartet, på nettsiden og i appen. Når du bruker Halalkartet, godtar du dem.</p>
@@ -1599,7 +1879,7 @@ html:not(.i-app) #faneNaer { display: none !important; }
           <p class="muted">Last updated November 2026.</p>
         </div>
       </section>
-      <section class="info-section" data-section="faq">
+      <section class="info-section tekstside" data-section="faq">
         <div data-sprak="nb">
           <h2>Ofte stilte spørsmål</h2>
           <h3 class="faq-gruppe">Halal-statusene</h3>
@@ -1866,16 +2146,23 @@ html:not(.i-app) #faneNaer { display: none !important; }
       <li><button type="button" data-mer="vilkar" data-t>Vilkår</button></li>
       <li><button type="button" data-mer="om" data-t>Om oss</button></li>
       <li><button type="button" data-mer="kontakt" data-t>Kontakt oss</button></li>
+      <li class="kun-nett"><button type="button" data-mer="app" class="mer-app"><span data-sprak="nb">Last ned appen</span><span data-sprak="en" hidden>Get the app</span></button></li>
     </ul>
   </div>
 </div>
 
 <div class="detalj" id="detalj" role="dialog" aria-modal="true" aria-labelledby="detaljNavn" hidden></div>
 
+<aside class="appstripe kun-nett" id="appstripe" aria-labelledby="appstripeTekst" hidden>
+  <img src="hjemskjerm_logo.png" alt="" width="40" height="40">
+  <p id="appstripeTekst"><b>Halalkartet</b> <span data-sprak="nb">finnes som app</span><span data-sprak="en" hidden>is available as an app</span></p>
+  <a class="appstripe-hent" href="https://apps.apple.com/no/app/id6836842627" target="_blank" rel="noopener"><span data-sprak="nb">Hent appen</span><span data-sprak="en" hidden>Get the app</span></a>
+  <button type="button" class="appstripe-lukk" aria-label="Lukk" data-ta="aria-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="app.js?v=6024f840"></script>
+<script src="app.js?v=3c1f63db"></script>
 </body>
 </html>
