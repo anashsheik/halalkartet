@@ -40,7 +40,8 @@ jobs:
         run: |
           mkdir _site
           cp index.html app.js analytics.js spots.json halal_kartet_logo.svg hjemskjerm_logo.png CNAME \
-            kartstil.json innstillinger.json last-ned-appen.js delingsbilde.png _site/
+            kartstil.json innstillinger.json last-ned-appen.js delingsbilde.png \
+            favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png icon-512-maskable.png site.webmanifest _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
