@@ -123,7 +123,14 @@ h2{margin:36px 0 12px;color:var(--gronn);font:700 27px/1.15 'Cormorant Garamond'
 .ingress{margin:0 0 16px;max-width:62ch}
 .merknad{margin:0 0 20px;padding:13px 16px;border:1px solid var(--strek);border-radius:12px;background:var(--kort);max-width:68ch}
 .knapper{display:flex;flex-wrap:wrap;gap:10px}
-.knapp.lys{background:var(--kort);color:var(--gronn);box-shadow:inset 0 0 0 1.5px var(--gronn)}
+.rute{max-width:340px;margin-top:10px}
+.rute summary{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--kort);color:var(--gronn);box-shadow:inset 0 0 0 1.5px var(--gronn);font-weight:700;cursor:pointer;list-style:none}
+.rute summary::-webkit-details-marker{display:none}
+.rute summary::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid var(--gulltekst);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.rute[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.rute summary:focus-visible{outline:3px solid var(--gull);outline-offset:2px}
+.rute p{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+.rute a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid var(--strek);border-radius:12px;background:var(--kort);font-weight:700}
 .fakta{margin:26px 0 0;border-top:1px solid var(--strek)}
 .fakta div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--strek)}
 .fakta dt{color:var(--dempet)}
@@ -306,10 +313,12 @@ for s in steder:
     naer = sorted((x for x in steder if x is not s), key=lambda x: avstand(s, x))[:4]
     naer = [x for x in naer if avstand(s, x) < 15]
     rute = 'https://www.google.com/maps/dir/?api=1&destination=' + quote(f"{navn}, {s['address']}" if s.get('address') else f"{s['lat']},{s['lng']}")
+    apple = f"https://maps.apple.com/?daddr={s['lat']},{s['lng']}"
     innhold = (f'<h1>{e(navn)}</h1>\n'
                + (f'<p class="ingress">{e(s["description"])}</p>\n' if s.get('description') else '')
                + f'<p class="merknad">{status}</p>\n<p class="knapper"><a class="knapp" href="/#{s["id"]}">Se på kartet</a>'
-               f'<a class="knapp lys" href="{e(rute)}" rel="noopener">Veibeskrivelse</a></p>\n<dl class="fakta">'
+               f'</p>\n<details class="rute"><summary>Veibeskrivelse</summary><p><a href="{e(apple)}" rel="noopener">Apple Kart</a>'
+               f'<a href="{e(rute)}" rel="noopener">Google Kart</a></p></details>\n<dl class="fakta">'
                + ''.join(f'<div><dt>{a}</dt><dd>{b_}</dd></div>' for a, b_ in rader) + '</dl>\n'
                f'<p>Eier du stedet? <a href="/#erdueier/{s["id"]}">Bekreft halalstatusen</a>.</p>')
     if naer:

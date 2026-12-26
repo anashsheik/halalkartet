@@ -51,6 +51,9 @@ const ENGELSK = {
   'Alle steder': 'All places', 'Utforsk andre steder': 'Explore other places', '{n} steder · {o}': '{n} places · {o}', ' og ': ' and ', '{n} områder': '{n} areas',
   'Ingen treff': 'No results', 'Prøv å fjerne et filter eller søk på noe annet.': 'Try removing a filter or searching for something else.',
   'Ingen lagrede steder ennå': 'No saved places yet',
+  '{navn} er ikke lenger på kartet.': '{navn} is no longer on the map.', 'Et sted du hadde lagret, er ikke lenger på kartet.': 'A place you had saved is no longer on the map.',
+  'Det kan ha stengt.': 'It may have closed.', 'Skjønner': 'Got it', 'Avbryt': 'Cancel',
+  '{n} steder du hadde lagret, er ikke lenger på kartet': '{n} places you had saved are no longer on the map',
   'Trykk på hjertet ved et sted for å lagre det. Lagrede steder ligger bare på denne enheten.': 'Tap the heart on a place to save it. Saved places are only stored on this device.',
   'Trykk på hjertet på et sted for å lagre det her.': 'Tap the heart on a place to save it here.',
   'Fant ikke dataene': 'Could not load the data', 'Prøv å laste siden på nytt.': 'Try reloading the page.',
@@ -67,7 +70,7 @@ const ENGELSK = {
   'Alt vi kjenner til, også steder vi ikke har rukket å sjekke ennå.': 'Everything we know of, including places we have not checked yet.',
   'Et eget utvalg av statuser.': 'A custom selection of statuses.', '{s}, {n} steder': '{s}, {n} places',
   'Pris': 'Price', 'Område': 'Area', 'Åpningstider': 'Opening hours', 'Se på Google': 'See on Google', 'Se åpningstider': 'See opening hours',
-  'Åpningstider for {navn} på Google Maps': 'Opening hours for {navn} on Google Maps',
+  'Åpningstider for {navn} på Google Kart': 'Opening hours for {navn} on Google Maps',
   'Uten alkohol': 'No alcohol', 'Skjul steder som serverer alkohol': 'Hide places that serve alcohol', 'Uten kjent alkoholservering': 'No known alcohol service',
   'Alkohol': 'Alcohol', 'Rimelig': 'Inexpensive', 'Middels': 'Moderate', 'Dyrere': 'Pricier', 'Ingen kjent': 'None known', 'Serverer': 'Serves',
   '«Ingen kjent» betyr at vi ikke vet om stedet serverer alkohol.': '“None known” means we do not know whether the place serves alcohol.',
@@ -93,7 +96,7 @@ const ENGELSK = {
   'Adresse': 'Address', 'Telefon': 'Phone', 'Serveres': 'Served', 'Ingen kjent servering': 'None known',
   'Tilbake': 'Back', 'Del {navn}': 'Share {navn}', 'Del': 'Share', 'Send et tips til': 'Suggest another place', 'Om halal-statusen': 'Halal status',
   'Halalkartet sertifiserer ikke selv.': 'Halalkartet does not certify places itself.', 'Hva betyr statusene?': 'What do the statuses mean?',
-  'Åpne i {app}': 'Open in {app}', 'Apple Kart': 'Apple Maps', 'Ser du noe som er feil?': 'Something wrong?', 'Si ifra, så sjekker vi stedet på nytt.': 'Let us know, and we will check the place again.',
+  'Åpne i {app}': 'Open in {app}', 'Apple Kart': 'Apple Maps', 'Google Kart': 'Google Maps', 'Ser du noe som er feil?': 'Something wrong?', 'Si ifra, så sjekker vi stedet på nytt.': 'Let us know, and we will check the place again.',
   'Si ifra': 'Report', 'Si ifra!': 'Report it!', 'Om {navn}: ': 'About {navn}: ',
   'Lenke kopiert': 'Link copied', 'Kunne ikke kopiere lenken': 'Could not copy the link', 'Kopier lenken fra adressefeltet': 'Copy the link from the address bar',
   'Nettleseren din støtter ikke posisjon.': 'Your browser does not support location.',
@@ -630,6 +633,8 @@ const APNE_NOKKEL = 'halalkartet-apne';
 const STEDER_VENT = 2500;              // så lenge venter appen på ferske steder før den starter med dem den har
 const STEDER_PAUSE = 30 * 60 * 1000;   // så lenge etter forrige sjekk ser appen etter nye steder
 let stederVist = '', stederSjekket = 0, nyeStederVenter = false;
+// Id-ene til alle steder i lista, og om lista er dagens. Uten nett kan den være gammel, og da vet vi ikke om et sted er fjernet.
+let alleIder = new Set(), listeFersk = !APP;
 
 // En liste appen kan stole på: nok steder, og de aller fleste hele
 function gyldigListe(liste) {
@@ -664,6 +669,7 @@ async function hentSteder() {
   const ferske = hentFerske();
   let liste = navigator.onLine === false ? null
     : await Promise.race([ferske, new Promise(function (ok) { setTimeout(ok, STEDER_VENT, null); })]);
+  listeFersk = !!liste;
   if (!liste) liste = lagredeSteder() || await hentFil('spots.json');
   stederVist = JSON.stringify(liste);
   // kom de ferske stedene for sent til starten, vises de neste gang appen hentes fram
@@ -675,6 +681,7 @@ async function hentSteder() {
   try {
     const alle = await hentSteder();
     if (!Array.isArray(alle)) throw new Error('ikke en liste');
+    alleIder = new Set(alle.map(function (s) { return s && s.id; }));
     HALAL_SPOTS = alle.filter(gyldigSted);
     if (HALAL_SPOTS.length < alle.length) console.warn('Halalkartet: hopper over ' + (alle.length - HALAL_SPOTS.length) + ' steder som mangler noe');
     if (!HALAL_SPOTS.length) throw new Error('tomt');
@@ -759,6 +766,7 @@ function initApp() {
   applyHash();
   window.addEventListener('hashchange', function () { if (location.hash.slice(1) !== encodeURIComponent(activeId || '')) applyHash(); });
   apneIgjen();
+  sjekkFjernede();
   ramadanTegnet = true;
 
 }
@@ -1283,19 +1291,48 @@ function kobleKort() {
   if (aktiv) setActive(aktiv, false);
 }
 
+const erApple = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function ruteUrl(s) {
   return 'https://www.google.com/maps/dir/?api=1&destination=' +
     encodeURIComponent(s.address ? s.name + ', ' + s.address : s.lat + ',' + s.lng);
 }
-// Lenkene under kartet på stedssiden. Google Maps står for alle. På iPhone, iPad og Mac med berøring står Apple Kart ved siden av.
+// På iPhone, iPad og Mac kan man velge mellom Apple Maps og Google Maps når man trykker Veibeskrivelse.
+// Andre har ikke Apple Maps og går rett til Google Maps. Gir usann når valget ikke kan vises, så lenken virker som vanlig.
+const harAppleKart = erApple || /Mac/.test(navigator.platform || '');
+function velgRute(s) {
+  if (!harAppleKart || typeof HTMLDialogElement !== 'function' || !HTMLDialogElement.prototype.showModal) return false;
+  let d = el('rutevalg');
+  if (!d) {
+    d = document.createElement('dialog');
+    d.id = 'rutevalg'; d.className = 'rutevalg';
+    d.setAttribute('aria-labelledby', 'rutevalgTittel');
+    // trykk på et valg, på Avbryt eller utenfor boksen lukker den
+    d.addEventListener('click', function (e) {
+      const a = e.target.closest('a');
+      if (a) track('veibeskrivelse', { navn: d.dataset.navn, app: a.dataset.app });
+      if (a || e.target === d || e.target.closest('button')) setTimeout(function () { d.close(); }, 0);
+    });
+    document.body.appendChild(d);
+  }
+  d.dataset.navn = s.name;
+  const valg = function (url, app, navn) {
+    return '<a href="' + esc(url) + '" target="_blank" rel="noopener" data-app="' + app + '">' + esc(navn) + '</a>';
+  };
+  d.innerHTML = '<div><h2 id="rutevalgTittel">' + T('Veibeskrivelse') + '</h2><p>' + esc(s.name) + '</p>' +
+    valg('https://maps.apple.com/?daddr=' + s.lat + ',' + s.lng, 'Apple Maps', T('Apple Kart')) +
+    valg(ruteUrl(s), 'Google Maps', T('Google Kart')) +
+    '<button type="button">' + T('Avbryt') + '</button></div>';
+  d.showModal();
+  return true;
+}
+// Lenkene under kartet på stedssiden. Google Maps står for alle. På iPhone, iPad og Mac med berøring står Apple Maps ved siden av.
 function kartLenker(s) {
-  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const lenke = function (url, navn) {
     return '<a class="d-kartlenke" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc(T('Åpne i {app}', { app: navn })) + '">' + esc(navn) + IKON2.utpil + '</a>';
   };
   return '<div class="d-kartvalg">' +
-    (ios ? lenke('https://maps.apple.com/?q=' + encodeURIComponent(s.name) + '&ll=' + s.lat + ',' + s.lng, T('Apple Kart')) : '') +
-    lenke('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.name + (s.address ? ', ' + s.address : '')), 'Google Maps') + '</div>';
+    (erApple ? lenke('https://maps.apple.com/?q=' + encodeURIComponent(s.name) + '&ll=' + s.lat + ',' + s.lng, T('Apple Kart')) : '') +
+    lenke('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.name + (s.address ? ', ' + s.address : '')), T('Google Kart')) + '</div>';
 }
 
 const SKJOLD = SVG(20, '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/>');
@@ -1337,7 +1374,7 @@ function tiderUrl(s) {
 }
 function tiderLenke(s, tekst, kls) {
   return '<a class="' + (kls || 'tider-lenke') + '" href="' + esc(tiderUrl(s)) + '" target="_blank" rel="noopener" data-act="tider" data-id="' + esc(s.id) + '"' +
-    ' aria-label="' + esc(T('Åpningstider for {navn} på Google Maps', { navn: s.name })) + '">' + T(tekst) + IKON2.utpil + '</a>';
+    ' aria-label="' + esc(T('Åpningstider for {navn} på Google Kart', { navn: s.name })) + '">' + T(tekst) + IKON2.utpil + '</a>';
 }
 // Linja med avstand, mat, område og pris. Hver opplysning holdes samlet, og området og prisen følger hverandre.
 // Stilarket skjuler skilletegnet foran den første opplysningen på hver linje, så linja aldri begynner eller slutter med et skilletegn.
@@ -1356,6 +1393,53 @@ function lagrede() {
   try { const v = JSON.parse(localStorage.getItem(LAGRET_NOKKEL)); return Array.isArray(v) ? v : []; } catch (e) { return []; }
 }
 function erLagret(id) { return lagrede().indexOf(id) >= 0; }
+// Navnene på det man har lagret huskes for seg, så vi kan si hvilket sted som er borte når det er fjernet fra kartet.
+const LAGRET_NAVN_NOKKEL = 'halalkartet-lagret-navn';
+function lagredeNavn() {
+  try { const v = JSON.parse(localStorage.getItem(LAGRET_NAVN_NOKKEL)); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; }
+}
+// steder som ble fjernet før navnene ble husket
+const FJERNET_FOR = { 'coyo-meksikansk-restaurant-taquilla-bar-sorenga': 'Coyo', 'crispy-clubs': 'Crispy Clubs',
+  'digg-burger-lokka-by-jack-donnys': 'DIGG Burger Løkka', 'hungry-birds': 'Hungry Birds på Grønland',
+  'heavenly-strommen': 'Heavenly Strømmen', 'pele-pele': 'Pele Pele', 'soulcake-grunerlokka': 'Soulcake Grünerløkka' };
+function fjernedeLagrede() {
+  return listeFersk && alleIder.size ? lagrede().filter(function (id) { return typeof id === 'string' && !alleIder.has(id); }) : [];
+}
+function fjernetTekst(id) {
+  const navn = lagredeNavn()[id] || (Object.prototype.hasOwnProperty.call(FJERNET_FOR, id) ? FJERNET_FOR[id] : '');
+  return typeof navn === 'string' && navn ? T('{navn} er ikke lenger på kartet.', { navn: navn }) : T('Et sted du hadde lagret, er ikke lenger på kartet.');
+}
+// Beskjeden øverst i Lagret. Den blir stående til man trykker Skjønner.
+function fjernetHtml() {
+  return fjernedeLagrede().map(function (id) {
+    return '<div class="fjernet"><p><b>' + esc(fjernetTekst(id)) + '</b> ' + T('Det kan ha stengt.') + '</p>' +
+      '<button type="button" data-fjernet="' + esc(id) + '">' + T('Skjønner') + '</button></div>';
+  }).join('');
+}
+function apneLagret() {
+  if (erMobil()) settFane('lagret'); else { pcVisLagret = true; tegnPc(); }
+}
+// Når kartet åpnes: husk navnene, og si fra én gang om steder som er borte siden sist
+function sjekkFjernede() {
+  const navn = lagredeNavn(), lagret = lagrede();
+  lagret.forEach(function (id) { const s = byId(id); if (s) navn[id] = s.name; });
+  Object.keys(navn).forEach(function (id) { if (id !== '_varslet' && lagret.indexOf(id) < 0) delete navn[id]; });
+  const borte = fjernedeLagrede();
+  const varslet = Array.isArray(navn._varslet) ? navn._varslet : [];
+  const nye = borte.filter(function (id) { return varslet.indexOf(id) < 0; });
+  if (listeFersk) navn._varslet = borte;
+  if (lagret.length || Object.keys(navn).length > 1) try { localStorage.setItem(LAGRET_NAVN_NOKKEL, JSON.stringify(navn)); } catch (e) {}
+  if (!nye.length) return;
+  const tekst = nye.length === 1 ? fjernetTekst(nye[0]) : T('{n} steder du hadde lagret, er ikke lenger på kartet', { n: nye.length });
+  setTimeout(function () { toast(tekst, apneLagret, 6000); }, 1200);
+}
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('[data-fjernet]');
+  if (!b) return;
+  try { localStorage.setItem(LAGRET_NOKKEL, JSON.stringify(lagrede().filter(function (id) { return id !== b.dataset.fjernet; }))); }
+  catch (feil) { return; }
+  if (erMobil()) tegnListe(); else tegnPc();
+});
 function hjerte(s, kls) {
   const p = erLagret(s.id);
   return '<button type="button" class="hjerte ' + (kls || '') + '" data-lagre="' + esc(s.id) + '" aria-pressed="' + p +
@@ -1374,6 +1458,7 @@ function byttLagret(id) {
   if (i >= 0) l.splice(i, 1); else l.push(id);
   try { localStorage.setItem(LAGRET_NOKKEL, JSON.stringify(l)); }
   catch (e) { toast(T('Kunne ikke lagre på denne enheten')); return; }
+  if (i < 0 && s) try { const navn = lagredeNavn(); navn[id] = s.name; localStorage.setItem(LAGRET_NAVN_NOKKEL, JSON.stringify(navn)); } catch (e) {}
   toast(T(i >= 0 ? 'Fjernet fra Lagret' : 'Lagret på denne enheten'));
   track(i >= 0 ? 'lagret_fjernet' : 'lagret', { navn: s ? s.name : id });
   document.querySelectorAll('[data-lagre]').forEach(function (b) { if (b.dataset.lagre === id) oppdaterHjerte(b); });
@@ -1407,7 +1492,7 @@ function tegnListe() {
   el('listeSort').value = el('fSort').value;
   if (!liste.length) {
     boks.innerHTML = lagretVis
-      ? '<div class="tom">' + IKON2.hjerte + '<b>' + T('Ingen lagrede steder ennå') + '</b>' +
+      ? fjernetHtml() + '<div class="tom">' + IKON2.hjerte + '<b>' + T('Ingen lagrede steder ennå') + '</b>' +
           '<p>' + T('Trykk på hjertet ved et sted for å lagre det. Lagrede steder ligger bare på denne enheten.') + '</p>' +
           '<button type="button" class="knapp primar" data-tom="kart">' + T('Finn steder på kartet') + '</button></div>'
       : '<div class="tom"><b>' + T('Ingen treff') + '</b>' +
@@ -1416,7 +1501,7 @@ function tegnListe() {
           '<button type="button" class="knapp" data-tom="tips">' + T('Tips oss om et sted') + '</button></div>';
     return;
   }
-  boks.innerHTML = (lagretVis ? '' : fremdriftHtml('liste')) + liste.map(function (s, i) { return listekortHtml(s, i); }).join('');
+  boks.innerHTML = (lagretVis ? fjernetHtml() : fremdriftHtml('liste')) + liste.map(function (s, i) { return listekortHtml(s, i); }).join('');
 }
 
 // Kortet i bunnarket
@@ -2100,7 +2185,7 @@ function wirePopupActions() {
     const s = byId(b.dataset.id);
     if (!s) return;
     if (b.dataset.act === 'del') { e.preventDefault(); shareSpot(s); }
-    else if (b.dataset.act === 'rute') track('veibeskrivelse', { navn: s.name });
+    else if (b.dataset.act === 'rute') { if (velgRute(s)) e.preventDefault(); else track('veibeskrivelse', { navn: s.name, app: 'Google Maps' }); }
     else if (b.dataset.act === 'tider') track('apningstider', { navn: s.name });
   });
 }
@@ -2808,7 +2893,7 @@ function tegnPcListe() {
 
   let html = '';
   if (pcVisLagret) {
-    html = '<button type="button" class="pc-tilbake" data-pc="alle">' + IKON2.tilbake + T('Alle steder') + '</button>' +
+    html = '<button type="button" class="pc-tilbake" data-pc="alle">' + IKON2.tilbake + T('Alle steder') + '</button>' + fjernetHtml() +
       (liste.length ? pcRader(liste) : '<div class="pc-tom"><b>' + T('Ingen lagrede steder ennå') + '</b>' + T('Trykk på hjertet på et sted for å lagre det her.') + '</div>');
   } else if (!liste.length) {
     html = '<div class="pc-tom"><b>' + T('Ingen treff') + '</b>' + T('Prøv å fjerne et filter eller søk på noe annet.') +

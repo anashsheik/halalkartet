@@ -1167,6 +1167,19 @@ html:not(.i-app) #faneNaer { display: none !important; }
 /* «Vi kontakter alle stedene nå.» øverst i lista */
 .fremdrift { margin: 0; }
 .fr-note { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: 14px; line-height: 1.4; color: var(--kort-dempet); }
+.rutevalg { width: min(400px, calc(100vw - 24px)); max-width: none; margin: auto; padding: 0; border: 0; border-radius: 22px; background: var(--flate-bak); color: var(--kort-tekst); box-shadow: var(--shadow-lg); }
+.rutevalg::backdrop { background: rgba(9,28,20,.45); }
+.rutevalg > div { display: grid; gap: 10px; padding: 20px; }
+.rutevalg h2 { margin: 0; font: 700 26px/1.1 'Cormorant Garamond', serif; color: var(--emerald); }
+.rutevalg p { margin: -4px 0 6px; font: 500 15px/1.4 'Manrope', sans-serif; color: var(--kort-dempet); overflow-wrap: anywhere; }
+.rutevalg a, .rutevalg button { display: grid; place-items: center; min-height: 52px; padding: 0 16px; border: 1.5px solid var(--emerald); border-radius: 14px; background: var(--kort-bak); color: var(--emerald); font: 700 16px 'Manrope', sans-serif; text-decoration: none; cursor: pointer; }
+.rutevalg button { border-color: transparent; background: none; }
+.rutevalg a:focus-visible, .rutevalg button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 720px) { .rutevalg { margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); } }
+.fjernet { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 12px 0; padding: 12px 8px 12px 16px; border: 1px solid var(--kort-strek); border-radius: 14px; background: var(--kort-bak); color: var(--kort-tekst); font: 500 15px/1.4 'Manrope', sans-serif; }
+.fjernet p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.fjernet button { flex: none; min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--emerald); font: 700 15px 'Manrope', sans-serif; cursor: pointer; }
+.fjernet button:focus-visible { outline: 3px solid var(--gold); outline-offset: -2px; }
 .fr-note .klokke, .fr-note svg { flex: none; margin-top: 1px; color: var(--gull-tekst); }
 .fr-liste { padding: 12px 0 14px; border-bottom: 1px solid var(--kort-strek); }
 .fr-pc { padding: 12px 22px 14px; border-bottom: 1px solid var(--kort-strek); }
@@ -1931,7 +1944,7 @@ html:not(.ramadan-skjema) .eier-ramadan { display: none; }
           <details class="faq">
             <summary>Hvor finner jeg åpningstidene?</summary>
             <div class="faq-svar">
-              <p>Trykk Åpningstider på stedet, så åpnes det i Google Maps. Der står tidene restauranten selv har lagt inn. Ring gjerne først hvis du skal komme sent eller på en helligdag.</p>
+              <p>Trykk Åpningstider på stedet, så åpnes det i Google Kart. Der står tidene restauranten selv har lagt inn. Ring gjerne først hvis du skal komme sent eller på en helligdag.</p>
             </div>
           </details>
           <details class="faq">
@@ -2165,6 +2178,6 @@ html:not(.ramadan-skjema) .eier-ramadan { display: none; }
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="app.js?v=8b8bbf04"></script>
+<script src="app.js?v=a03d60bb"></script>
 </body>
 </html>
