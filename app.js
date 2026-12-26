@@ -2106,7 +2106,8 @@ function wirePopupActions() {
 }
 function shareSpot(s) {
   // appen deler en lenke til nettsiden, så den virker også for dem som ikke har appen
-  const url = (APP ? 'https://halalkartet.no/' : location.origin + location.pathname) + '#' + encodeURIComponent(s.id);
+  // hvert sted har sin egen side, som lages av .github/scripts/lag-sider.py når nettsiden publiseres
+  const url = (APP ? 'https://halalkartet.no' : location.origin) + '/' + encodeURIComponent(s.id) + '/';
   track('del_sted', { navn: s.name });
   if (APP) {
     APP.del({ title: s.name, text: s.name + ' – ' + T(STATUS[s.halalStatus].label), url: url }).catch(function () {});

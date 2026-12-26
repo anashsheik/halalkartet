@@ -43,8 +43,8 @@ jobs:
             kartstil.json innstillinger.json last-ned-appen.js delingsbilde.png \
             favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png icon-512-maskable.png site.webmanifest \
             robots.txt _site/
-      # By- og bydelssidene, 404.html og sitemap.xml lages av spots.json ved hver publisering
-      - name: Build area pages
+      # Sidene per sted, by og bydel, 404.html og sitemap.xml lages av spots.json ved hver publisering
+      - name: Build pages
         run: python3 .github/scripts/lag-sider.py _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
