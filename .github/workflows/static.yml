@@ -41,7 +41,11 @@ jobs:
           mkdir _site
           cp index.html app.js analytics.js spots.json halal_kartet_logo.svg hjemskjerm_logo.png CNAME \
             kartstil.json innstillinger.json last-ned-appen.js delingsbilde.png \
-            favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png icon-512-maskable.png site.webmanifest _site/
+            favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png icon-512-maskable.png site.webmanifest \
+            robots.txt _site/
+      # By- og bydelssidene, 404.html og sitemap.xml lages av spots.json ved hver publisering
+      - name: Build area pages
+        run: python3 .github/scripts/lag-sider.py _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
