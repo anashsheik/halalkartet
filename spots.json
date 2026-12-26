@@ -43,6 +43,7 @@
       }
     ],
     "cuisines": [
+      "Asiatisk",
       "Restaurant"
     ],
     "price": 2,
@@ -121,6 +122,7 @@
       }
     ],
     "cuisines": [
+      "Somalisk",
       "Restaurant"
     ],
     "price": 2,
@@ -699,6 +701,7 @@
       }
     ],
     "cuisines": [
+      "Thai",
       "Restaurant"
     ],
     "price": 2,
@@ -882,6 +885,9 @@
       }
     ],
     "cuisines": [
+      "Hamburger",
+      "Pizza",
+      "Gyros",
       "Hurtigmat"
     ],
     "price": 2,
@@ -1612,6 +1618,7 @@
       }
     ],
     "cuisines": [
+      "Hamburger",
       "Hurtigmat"
     ],
     "price": 2,
@@ -2167,6 +2174,7 @@
       }
     ],
     "cuisines": [
+      "Hamburger",
       "Hurtigmat",
       "Takeaway"
     ],
@@ -2195,6 +2203,7 @@
       }
     ],
     "cuisines": [
+      "Sandwich",
       "Takeaway",
       "Hurtigmat"
     ],
@@ -2224,6 +2233,7 @@
       }
     ],
     "cuisines": [
+      "Sandwich",
       "Takeaway",
       "Hurtigmat"
     ],

@@ -130,7 +130,7 @@ const ENGELSK = {
   'Mangler vi et sted, kan du tipse oss.': 'If a place is missing, you can suggest it.', 'Finn steder på kartet': 'Find places on the map',
   'Vis på kartet': 'Show on map', '{i} av {n}': '{i} of {n}',
   // kjøkken
-  'Arabisk': 'Arabic', 'Asiatisk': 'Asian', 'Bakeri': 'Bakery', 'Balkansk': 'Balkan', 'Dessert': 'Dessert', 'Falafel': 'Falafel', 'Gresk': 'Greek',
+  'Arabisk': 'Arabic', 'Asiatisk': 'Asian', 'Bakeri': 'Bakery', 'Balkansk': 'Balkan', 'Dessert': 'Dessert', 'Falafel': 'Falafel', 'Gresk': 'Greek', 'Gyros': 'Gyros', 'Sandwich': 'Sandwiches', 'Somalisk': 'Somali',
   'Grill': 'Grill', 'Hamburger': 'Burgers', 'Hurtigmat': 'Fast food', 'Indisk': 'Indian', 'Kafé': 'Café', 'Kebab': 'Kebab', 'Koreansk': 'Korean',
   'Kylling': 'Chicken', 'Libanesisk': 'Lebanese', 'Marokkansk': 'Moroccan', 'Meksikansk': 'Mexican', 'Middelhavsk': 'Mediterranean',
   'Midtøsten': 'Middle Eastern', 'Pakistansk': 'Pakistani', 'Pizza': 'Pizza', 'Punjabi': 'Punjabi', 'Restaurant': 'Restaurant', 'Sushi': 'Sushi',

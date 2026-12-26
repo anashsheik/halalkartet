@@ -132,7 +132,7 @@ def typer(s):
 
 
 def type_mat(s):
-    t = typer(s)
+    t = ['Bakst' if c == 'Bakeri' else c for c in typer(s)]
     return liste([t[0]] + [c if c == 'Midtøsten' else c.lower() for c in t[1:]]) if t else ''
 
 
