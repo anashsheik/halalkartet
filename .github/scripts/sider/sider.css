@@ -1,0 +1,278 @@
+/* Halalkartet – by- og stedssider. Bare lys utgave. Ingen JavaScript, ingen style i HTML-en. */
+:root{
+  --gronn:#0E3D2C; --gronn-mork:#0A2E21; --gull:#C8A253; --gulltekst:#7D5E17;
+  --tekst:#1B2620; --dempet:#56625A; --strek:#E3DCCB; --flate:#F5F1E8; --kort:#FFFDF8;
+  --sand:#EDE6D6; --krem:#F2ECDE; --krem-dempet:#C9D3CB;
+  --radius:16px;
+  --fokus:var(--gronn);   /* fokusrammen: grønn på lys bunn, gull på grønn */
+}
+.gronnflate,.app,footer,.status-kort.verifisert{--fokus:var(--gull)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--flate);color:var(--tekst);font:500 16px/1.55 'Manrope',system-ui,sans-serif}
+a{color:var(--gronn);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--gull)}
+a:focus-visible,.knapp:focus-visible{outline:3px solid var(--fokus);outline-offset:3px;border-radius:6px}
+svg{flex:none}
+.skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Grønn topp med stjernemønster ---------- */
+.gronnflate{position:relative;background:var(--gronn);color:var(--krem);isolation:isolate;overflow:hidden}
+.monster{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.monster path{fill:none;stroke:var(--gull);stroke-width:1;opacity:.16}
+/* Stripa øverst med stien (Halalkartet / Steder / …) er ensfarget. Mønsteret begynner under linja. */
+.topp{background:var(--gronn);border-bottom:1px solid rgba(200,162,83,.32)}
+.topp>div{max-width:1200px;margin:0 auto;padding:8px 20px}
+
+/* Overgangen fra toppen til siden: én grønn flate med brødsmuler, h1 og ingress */
+.helt>div{max-width:1200px;margin:0 auto;padding:24px 20px 30px}
+.topp .smuler ol{color:var(--krem-dempet)}
+.topp .smuler a{color:var(--krem)}
+.topp .smuler li+li::before{color:var(--gull)}
+.helt h1{color:#FFFDF8;margin:0 0 8px}
+.helt .ingress{color:var(--krem);margin:0}
+.helt .ingress b{color:#fff}
+
+/* Stedssiden: navn til venstre, stempel til høyre */
+.helt .rad{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.helt .rad>div{min-width:0}
+.meta{margin:0;color:var(--krem);font-weight:600}
+.meta span{white-space:nowrap}
+.stempel{width:96px;height:96px;margin-bottom:-4px}
+.stempel .sirkel{fill:none;stroke:currentColor;stroke-width:2.2}
+.stempel .ring{font-family:'Manrope',sans-serif;font-weight:700;text-anchor:middle;fill:currentColor}
+.stempel .tegn{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.stempel.verifisert{color:#6FD39A;transform:rotate(12deg)}
+.stempel.delvis{color:#F0824A}
+.stempel.uavklart{color:#0B0B0B}
+
+/* ---------- Innholdet ---------- */
+main{max-width:1200px;margin:0 auto;padding:22px 20px 56px}
+.smuler ol{display:flex;align-items:center;flex-wrap:wrap;margin:0;padding:0;list-style:none;font-size:14px;color:var(--dempet)}
+.smuler li+li::before{content:"/";margin:0 8px;color:var(--gulltekst)}
+.smuler a{display:inline-block;padding:12px 0}
+h1{margin:14px 0 10px;color:var(--gronn);font:700 clamp(36px,8vw,52px)/1.04 'Cormorant Garamond',serif;text-wrap:balance;overflow-wrap:anywhere}
+h2{margin:40px 0 14px;color:var(--gronn);font:700 clamp(26px,5vw,30px)/1.15 'Cormorant Garamond',serif}
+h2 .tall{color:var(--gulltekst);font:700 15px 'Manrope',sans-serif;margin-left:6px;vertical-align:3px}
+.ingress{margin:0 0 16px;max-width:62ch}
+.merknad{margin:0;max-width:68ch}
+
+/* Knapper */
+.knapper{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.knapp{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 20px;border-radius:14px;background:var(--gronn);color:var(--krem);font-weight:700;text-decoration:none}
+.knapp svg{width:19px;height:19px;color:var(--gull)}
+.knapp:hover{background:#13503A}
+.knapper .knapp{flex:1 1 auto;white-space:nowrap}
+@media (max-width:400px){.knapper .knapp{flex-basis:100%}}
+@media (min-width:600px){.knapper .knapp{flex:0 0 auto;min-width:200px}}
+
+/* Hovedknappen til kartet: tydelig større enn de andre */
+.knapper .knapp.stor{min-height:72px;padding:12px 18px;border-radius:18px;font-size:18px;line-height:1.25;white-space:normal}
+.knapp.stor{position:relative;isolation:isolate;overflow:hidden}
+.knapp.stor svg:not(.monster){width:26px;height:26px}
+.knapp.stor .monster{width:100%;height:100%}
+.knapp.stor .monster path{stroke-width:1.4;opacity:.16}
+@media (max-width:360px){.knapper .knapp.stor{padding:12px 10px;gap:8px;font-size:15.5px}}
+@media (min-width:900px){.knapper .knapp.stor{min-height:80px;font-size:20px;padding:14px 26px}}
+
+/* Veibeskrivelse: knappen åpner et vindu (popover) med Apple Kart og Google Kart. Nederst på mobil, midt på skjermen på PC. */
+.rute-knapp{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:50px;margin:0;padding:0 20px;border:0;border-radius:14px;background:var(--kort);box-shadow:inset 0 0 0 1.5px var(--strek);color:var(--gronn);font:inherit;font-weight:700;cursor:pointer}
+.rute-knapp svg{width:19px;height:19px}
+.rute-knapp:hover{box-shadow:inset 0 0 0 1.5px var(--gull)}
+.rute-knapp:focus-visible,.rutevalg .lukk:focus-visible,.rutevalg a:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+.rutevalg{position:fixed;inset:auto 0 0;width:100%;max-width:none;margin:0;padding:18px 20px calc(34px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:var(--kort);color:var(--tekst);box-shadow:0 -10px 40px rgba(10,46,33,.28)}
+.rutevalg::backdrop{background:rgba(10,30,22,.55)}
+.rutevalg-topp{display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.rutevalg .lukk{display:grid;place-items:center;flex:none;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:var(--sand);color:var(--gronn);cursor:pointer}
+.rutevalg .lukk svg{width:20px;height:20px}
+.rutevalg-liste{display:grid;gap:20px;margin:0}
+.rutevalg a{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 20px;border-radius:14px;background:var(--flate);box-shadow:inset 0 0 0 1px var(--gull);color:var(--gronn);font-size:17px;font-weight:700;text-decoration:none}
+.rutevalg a span{flex:1}
+.rutevalg a svg{width:16px;height:16px;color:#0B0B0B}
+.rutevalg a:hover{background:var(--sand)}
+@media (min-width:700px){
+  .rutevalg{inset:0;width:460px;height:fit-content;margin:auto;padding:20px 26px 34px;border-radius:22px}
+}
+/* Gamle nettlesere uten popover: valgene står rett på siden, så ruten alltid kan åpnes. */
+@supports not selector(:popover-open){
+  .rute-knapp,.rutevalg .lukk{display:none}
+  .rutevalg{position:static;width:auto;height:auto;margin:0;padding:16px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--strek)}
+}
+.handling .knapper .knapp{flex:1 1 100%}
+
+/* ---------- Halalstatus: kortet på stedssiden ---------- */
+.status-kort{margin:0;padding:20px;border-radius:20px;background:var(--sand)}
+.status-kort .hode{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.status-kort h2{margin:0;font-size:27px}
+.status-kort .skjold{width:30px;height:34px}
+.status-kort .dom{margin:10px 0 14px;font-size:17px;font-weight:500;color:var(--tekst);line-height:1.45}
+.status-kort .dom b{display:block;margin-bottom:2px;font-size:19px;color:var(--gronn)}
+.status-kort .boks{margin:0 0 14px;padding:14px 16px;border-radius:14px;background:var(--kort);border:1px solid var(--strek)}
+.etikett{display:block;margin:0 0 4px;color:var(--gulltekst);font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.status-kort .boks p{margin:0}
+.status-kort .liten{margin:0;color:var(--dempet);font-size:14.5px}
+.status-kort.verifisert{background:var(--gronn);color:var(--krem)}
+.status-kort.verifisert h2,.status-kort.verifisert .dom,.status-kort.verifisert .dom b{color:#FFFDF8}
+.status-kort.verifisert .liten{color:var(--krem-dempet)}
+.status-kort.verifisert a{color:#FFFDF8}
+.status-kort.verifisert .boks{background:rgba(255,253,248,.06);border-color:rgba(200,162,83,.4)}
+.status-kort.verifisert .etikett{color:#DDBE78}
+.status-kort.delvis{background:#F3E7C8}
+
+/* ---------- Fakta ---------- */
+.fakta{margin:0;border-top:1px solid var(--strek)}
+.fakta div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--strek);align-items:baseline}
+.fakta dt{color:var(--gulltekst);font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.fakta dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.fakta dd a{display:inline-block;padding:11px 0;margin:-11px 0}   /* 44 px trykkflate uten høyere rad */
+
+/* Stedssiden på PC: to spalter */
+.sted{display:grid;gap:22px}
+.sted .handling{display:grid;gap:14px}
+
+@media (min-width:900px){
+  .sted{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:28px;align-items:start}
+  .sted .handling{grid-column:2;grid-row:1}
+  /* Boksen går like langt ned som siste rad i faktalista til høyre. */
+  .sted .status-kort{grid-column:1;grid-row:1 / span 2;align-self:stretch;display:flex;flex-direction:column}
+  .sted .status-kort .boks{flex:1;display:flex;flex-direction:column;justify-content:center;margin-bottom:0}
+  .sted .status-kort .liten{padding-top:14px}
+  .sted .om{grid-column:2;grid-row:2}
+  .sted .knapper .knapp{flex:1 1 100%}
+}
+
+/* ---------- Kort i lister ---------- */
+.steder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.steder li{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;padding:14px 16px 13px;border:1px solid var(--strek);border-radius:var(--radius);background:var(--kort)}
+.steder li:hover{border-color:#D6C79F}
+.steder h3{margin:0 0 3px;font-size:19.5px;line-height:1.25;overflow-wrap:anywhere}
+.steder h3 a{text-decoration:none}
+.steder h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.steder h3 a:focus-visible{outline:none}
+.steder li:focus-within{outline:3px solid var(--fokus);outline-offset:2px}
+.steder p{margin:0;font-size:13.5px;color:var(--dempet);overflow-wrap:anywhere}
+.steder p.type{font-size:14.5px}
+.steder p.type{color:var(--tekst);font-weight:600}
+
+/* Alle kortene har en tynn gullkant, like tykk hele veien. Den er pynt og sier ingenting om halalstatusen. */
+.steder li{border-color:var(--gull)}
+.steder li:hover{border-color:var(--gulltekst)}
+
+/* ---------- App-boksen ---------- */
+.app{display:flex;align-items:center;gap:16px;margin:44px 0 0;padding:16px 18px;border-radius:20px;background:var(--gronn);color:var(--krem);position:relative;isolation:isolate;overflow:hidden}
+.app .ikon{width:52px;height:52px;border-radius:12px;box-shadow:0 0 0 1.5px rgba(200,162,83,.6)}
+.app div{flex:1;min-width:0}
+.app p{margin:0}
+.app .tittel{font:700 22px/1.15 'Cormorant Garamond',serif;color:#FFFDF8}
+.app .under{font-size:14.5px;color:var(--krem-dempet)}
+.app .knapp{background:var(--gull);color:var(--gronn-mork);min-height:46px;padding:0 16px}
+.app .knapp svg{color:var(--gronn-mork)}
+.app .knapp:hover{background:#D4B46D}
+@media (max-width:520px){
+  .app{flex-wrap:wrap}
+  .app .knapp{flex:1 1 100%}
+}
+
+/* ---------- Bunnen ---------- */
+footer{background:var(--gronn-mork);color:var(--krem-dempet);font-size:14.5px}
+footer>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;max-width:1200px;margin:0 auto;padding:22px 20px 28px}
+footer p{margin:0}
+footer a{display:inline-block;padding:12px 0;color:var(--krem)}
+footer .navn{color:var(--gull);font:700 22px/1 'Cormorant Garamond',serif;text-decoration:none}
+
+@media (max-width:380px){
+  .helt .rad{align-items:flex-start}
+  .stempel{width:74px;height:74px}
+  .fakta div{grid-template-columns:96px minmax(0,1fr)}
+}
+/* PC: bruk bredden og gjør teksten større */
+@media (min-width:900px){
+  body{font-size:17px}
+  main{padding:34px 32px 72px}
+  .helt>div,footer>div{padding-left:32px;padding-right:32px}
+  .helt>div{padding-top:52px;padding-bottom:52px}
+  .helt h1{font-size:68px}
+  .helt .ingress{font-size:19px;max-width:90ch}
+  .meta{font-size:18px}
+  .status-kort{padding:28px}
+  .status-kort h2{font-size:32px}
+  .status-kort .dom{font-size:18px}
+  .status-kort .dom b{font-size:22px}
+  .stempel{width:160px;height:160px;margin:-30px 0 -14px}
+  .sted{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:36px}
+  .steder{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  h2{font-size:34px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .knapp,.steder li,.omrader a{transition:background-color .15s,border-color .15s,box-shadow .15s}
+}
+@media (min-width:1100px){
+  /* Innholdet bruker nesten hele bredden på en vanlig PC-skjerm. */
+  main,.helt>div,footer>div{max-width:1440px;padding-left:56px;padding-right:56px}
+  .stempel{width:196px;height:196px;margin:-56px 0 -18px}
+}
+@media (min-width:1240px){
+  .sted .status-kort{padding:34px 36px 30px}
+  .sted .status-kort .dom{margin:18px 0 20px;font-size:20px}
+  .sted .status-kort .dom b{margin-bottom:6px;font-size:25px}
+  .sted .status-kort .boks{padding:22px 30px 24px;font-size:23px;line-height:1.4}
+  .sted .status-kort .boks .etikett{margin-bottom:8px;font-size:14px}
+  .sted .status-kort.delvis .boks{padding-block:16px;font-size:20px}
+  .sted .status-kort.uavklart .boks{font-size:26px}
+  .sted .status-kort .liten{padding-top:20px;font-size:15.5px}
+}
+/* Bunnen på PC: større navn og adresse. */
+@media (min-width:900px){
+  footer>div{padding-top:30px;padding-bottom:34px}
+  footer .navn{font-size:40px}
+  footer p{font-size:34px;line-height:1.2}
+}
+/* PC: stripa og toppen bruker plassen. */
+@media (min-width:900px){
+  .topp>div{padding:14px 32px}
+  .topp .smuler ol{font-size:24px}
+  .helt>div{padding-top:44px;padding-bottom:44px}
+  .helt h1{font-size:80px}
+  .helt .meta,.helt .ingress{font-size:22px}
+  .helt .rad{align-items:center}
+  .stempel{margin:-16px 0}
+}
+@media (min-width:1100px){.topp>div{max-width:1440px;padding-left:56px;padding-right:56px}}
+/* Byer og bydeler: navn med en liten gullstrek under de to første bokstavene, i rette kolonner. */
+.omrader{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 28px;margin:0;padding:0;list-style:none}
+.omrader a{display:flex;align-items:center;gap:8px;min-height:48px;color:var(--gronn);font-size:16.5px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none}
+.omrader .strek{position:relative}
+.omrader .strek::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;background:var(--gull)}
+.omrader .tall{margin:0;padding:0;min-width:0;background:none;color:var(--gulltekst);font-size:15px;font-weight:700}
+.omrader a:hover .strek::after{right:-60%}
+.omrader a:focus-visible{outline:3px solid var(--fokus);outline-offset:2px;border-radius:6px}
+@media (max-width:359px){.omrader{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:700px){.omrader{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){.omrader{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1240px){.omrader{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 28px}.omrader a{font-size:20px}.omrader .tall{font-size:17px}}
+/* PC: kartknappen på bysidene går over hele bredden. */
+@media (min-width:900px){
+  .liste-topp .knapper{display:block}
+  .liste-topp .knapp.stor{display:flex;width:100%;min-height:104px;gap:16px;font-size:28px}
+  .liste-topp .knapp.stor>svg:not(.monster){width:34px;height:34px}
+}
+/* Få steder på siden: større kort, så siden ikke ser tom ut. */
+@media (min-width:700px){
+  .steder.faa{grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
+  .steder.faa li{padding:24px 26px;gap:5px}
+  .steder.faa h3{font-size:26px}
+  .steder.faa .type{font-size:18px}
+  .steder.faa p{font-size:16px}
+}
+/* 404: det grønne feltet er omtrent en tredel av siden, med teksten midt i. */
+.fant-ikke{display:grid;align-items:center;min-height:430px}
+.fant-ikke>div{width:100%}
+.fant-ikke h1{margin-bottom:18px;font-size:22vw;line-height:.95;letter-spacing:-.01em}   /* to linjer som fyller bredden på mobil */
+@media (min-width:560px){.fant-ikke h1{font-size:min(13vw,190px);white-space:nowrap}}   /* én linje */
+.fant-ikke .ingress{font-size:20px}
+@media (min-width:900px){
+  .fant-ikke{min-height:400px}
+  .fant-ikke .ingress{font-size:28px}
+}
+/* «Halal mat i Norge,» på første linje og «by for by» på neste på mobil. */
+@media (max-width:599px){h1 .linje{display:block}}
