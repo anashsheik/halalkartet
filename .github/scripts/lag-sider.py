@@ -40,9 +40,6 @@ OSLO = {
     'Nordstrand': ['Nordstrand', 'Lambertseter', 'Bekkelaget', 'Sæter'],
     'Søndre Nordstrand': ['Søndre Nordstrand', 'Holmlia', 'Prinsdal', 'Klemetsrud', 'Mortensrud'],
 }
-# Steder der adressen ligger i en annen bydel enn strøket de står med på kartet
-UNNTAK = {'anatolia': 'Gamle Oslo', 'chowk-indian-restaurant': 'Gamle Oslo', 'kebabish-original': 'Gamle Oslo',
-          'royal-tandoori': 'St. Hanshaugen', 'new-delhi-restaurant': 'Frogner', 'gangnam-korean-restaurant': 'Frogner'}
 # Man sier «på Frogner», men «i Bergen». Her står alle som får «på».
 PAA = {'Grünerløkka', 'Sagene', 'St. Hanshaugen', 'Frogner', 'Ullern', 'Bjerke', 'Grorud', 'Stovner', 'Alna',
        'Østensjø', 'Nordstrand', 'Ski', 'Strømmen'}
@@ -70,7 +67,7 @@ for s in steder:
 bydel_til = {strok: b for b, alle in OSLO.items() for strok in alle}
 byer, bydeler, i_bydel = defaultdict(list), {b: [] for b in OSLO}, {}
 for s in steder:
-    b = UNNTAK.get(s['id']) or bydel_til.get(s['bydel'])
+    b = bydel_til.get(s['bydel'])
     if b:
         byer['Oslo'].append(s)
         bydeler[b].append(s)
@@ -249,7 +246,7 @@ for o in sider:
     # strøkene i bydelen nevnes, for det er dem folk søker etter
     strok = defaultdict(int)
     for s in l:
-        if o['bydel'] and s['id'] not in UNNTAK and s['bydel'].lower() not in o['navn'].lower():
+        if o['bydel'] and s['bydel'].lower() not in o['navn'].lower():
             strok[s['bydel']] += 1
     stroktekst = f' Bydelen dekker blant annet {liste([k for k, _ in sorted(strok.items(), key=lambda p: (-p[1], p[0]))])}.' if strok else ''
     er_oslo = o['sti'] == '/steder/oslo/'
